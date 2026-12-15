@@ -12,6 +12,7 @@ export default function UserLayout() {
   const { isWide } = useBreakpoint();
   return (
     <Tabs
+      backBehavior="history"
       tabBar={(props) => <DiaryTabBar {...props} />}
       screenOptions={{
         headerShown: false,

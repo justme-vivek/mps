@@ -19,6 +19,8 @@ export default function NetworkBanner() {
   const { online, slow } = useNetwork();
   const insets = useSafeAreaInsets();
   const [mode, setMode] = useState(null);
+  const [mounted, setMounted] = useState(false);
+  const lastMode = useRef('offline');
   const wasOffline = useRef(false);
   const slide = useRef(new Animated.Value(0)).current;
 
@@ -38,10 +40,20 @@ export default function NetworkBanner() {
   }, [online, slow]);
 
   useEffect(() => {
-    Animated.timing(slide, { toValue: mode ? 1 : 0, duration: 220, useNativeDriver: Platform.OS !== 'web' }).start();
+    if (mode) {
+      lastMode.current = mode;
+      setMounted(true);
+    }
+    Animated.timing(slide, { toValue: mode ? 1 : 0, duration: 220, useNativeDriver: Platform.OS !== 'web' }).start(
+      ({ finished }) => {
+        // Unmount once hidden so the text is not left in the DOM / read by screen readers.
+        if (finished && !mode) setMounted(false);
+      }
+    );
   }, [mode, slide]);
 
-  const look = LOOKS[mode] || LOOKS.offline;
+  if (!mounted) return null;
+  const look = LOOKS[mode || lastMode.current];
   const Icon = look.icon;
 
   return (

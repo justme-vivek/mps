@@ -33,7 +33,7 @@ export default function MoreScreen() {
           </View>
         </Card>
       ) : (
-        <Card className="mb-4" onPress={() => router.push('/profile')} accessibilityLabel="Open profile">
+        <Card className="mb-4" onPress={() => router.push('/profile')}>
           <View className="flex-row items-center">
             <View className="h-12 w-12 items-center justify-center rounded-full border-2 border-ink bg-surface">
               <Text className="text-[18px] font-bold text-ink">{user.name.charAt(0).toUpperCase()}</Text>

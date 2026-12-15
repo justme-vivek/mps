@@ -11,7 +11,6 @@ export default function ListRow({ title, subtitle, right = null, chevron = true,
     <Wrapper
       onPress={onPress}
       accessibilityRole={onPress ? 'button' : undefined}
-      accessibilityLabel={onPress ? title : undefined}
       className={`min-h-[56px] flex-row items-center rounded-2xl border-[1.5px] border-line bg-surface px-4 py-3 active:opacity-80 ${className}`}
     >
       {icon}

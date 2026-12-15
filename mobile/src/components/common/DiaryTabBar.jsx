@@ -40,7 +40,7 @@ function useTabPress(state, navigation) {
 
 function Monogram() {
   return (
-    <View className="h-10 w-10 items-center justify-center rounded-[14px] bg-primary-700">
+    <View aria-hidden accessibilityElementsHidden importantForAccessibility="no-hide-descendants" className="h-10 w-10 items-center justify-center rounded-[14px] bg-primary-700">
       <Text className="font-serif text-[22px] text-accent">M</Text>
     </View>
   );
@@ -97,7 +97,8 @@ function TopBar({ activeKey, press }) {
         <Pressable
           onPress={() => press('index')}
           accessibilityRole="link"
-          accessibilityLabel="Modern Public School, home"
+          accessibilityLabel="Modern Public School"
+          accessibilityHint="Go to home"
           className="flex-row items-center"
           style={{ gap: 12 }}
         >
@@ -105,7 +106,7 @@ function TopBar({ activeKey, press }) {
           <Text className="font-serif text-[20px] text-ink">Modern Public School</Text>
         </Pressable>
 
-        <View accessibilityRole="tablist" className="flex-row flex-wrap items-center">
+        <View role="navigation" aria-label="Main" className="flex-row flex-wrap items-center">
           {WIDE_TABS.map(({ name, label }) => {
             const active = activeKey === name;
             return (

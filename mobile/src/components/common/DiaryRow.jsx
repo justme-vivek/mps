@@ -24,14 +24,13 @@ export default function DiaryRow({
   const valid = !Number.isNaN(d.getTime());
   const day = valid ? String(d.getDate()).padStart(2, '0') : '--';
   const month = valid ? d.toLocaleString('en', { month: 'short' }) : '';
-  const Wrapper = onPress ? Pressable : View;
+  const Body = onPress ? Pressable : View;
 
+  // `right` (e.g. the favourite button) is a SIBLING of the pressable body, never
+  // nested inside it — nested interactive controls break screen readers/keyboards.
   return (
-    <Wrapper
-      onPress={onPress}
-      accessibilityRole={onPress ? 'button' : undefined}
-      accessibilityLabel={onPress ? accessibilityLabel || title : undefined}
-      className={`relative min-h-[68px] flex-row items-center border-b-[1.5px] border-line bg-surface active:bg-surface-sunken ${
+    <View
+      className={`relative min-h-[68px] flex-row items-center border-b-[1.5px] border-line bg-surface ${
         first ? 'border-t-[1.5px]' : ''
       }`}
     >
@@ -41,28 +40,35 @@ export default function DiaryRow({
         className="absolute bottom-0 top-0 w-[1.5px] bg-margin"
         style={{ left: dateWidth }}
       />
-      <View style={{ width: dateWidth }} className="items-center">
-        <Text className="font-serif text-[22px] leading-6 text-ink">{day}</Text>
-        <Text className="text-[12px] text-ink-muted">{month}</Text>
-      </View>
-      <View className="min-w-0 flex-1 py-3 pl-4 pr-1">
-        <Text className="text-[15px] font-bold leading-5 text-ink" numberOfLines={2}>
-          {isNew ? <Text className="bg-accent text-ink">{' New '}</Text> : null}
-          {isNew ? ' ' : ''}
-          {title}
-        </Text>
-        {subtitle ? (
-          <Text className="mt-0.5 text-[13px] leading-[18px] text-ink-muted" numberOfLines={1}>
-            {subtitle}
+      <Body
+        onPress={onPress || undefined}
+        accessibilityRole={onPress ? 'button' : undefined}
+        accessibilityLabel={onPress ? accessibilityLabel : undefined}
+        className="min-h-[68px] min-w-0 flex-1 flex-row items-center active:bg-surface-sunken"
+      >
+        <View style={{ width: dateWidth }} className="items-center">
+          <Text className="font-serif text-[22px] leading-6 text-ink">{day}</Text>
+          <Text className="text-[12px] text-ink-muted">{month}</Text>
+        </View>
+        <View className="min-w-0 flex-1 py-3 pl-4 pr-1">
+          <Text className="text-[15px] font-bold leading-5 text-ink" numberOfLines={2}>
+            {isNew ? <Text className="bg-accent text-ink">{' New '}</Text> : null}
+            {isNew ? ' ' : ''}
+            {title}
           </Text>
-        ) : null}
-        {badges ? (
-          <View className="mt-1.5 flex-row flex-wrap" style={{ gap: 6 }}>
-            {badges}
-          </View>
-        ) : null}
-      </View>
+          {subtitle ? (
+            <Text className="mt-0.5 text-[13px] leading-[18px] text-ink-muted" numberOfLines={1}>
+              {subtitle}
+            </Text>
+          ) : null}
+          {badges ? (
+            <View className="mt-1.5 flex-row flex-wrap" style={{ gap: 6 }}>
+              {badges}
+            </View>
+          ) : null}
+        </View>
+      </Body>
       {right}
-    </Wrapper>
+    </View>
   );
 }
