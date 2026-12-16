@@ -8,17 +8,19 @@ import AdminList from '../../src/components/admin/AdminList';
 import EntityCard from '../../src/components/admin/EntityCard';
 import AdminAddFab from '../../src/components/admin/AdminAddFab';
 import FormModal from '../../src/components/admin/FormModal';
-import { Field } from '../../src/components/admin/Field';
+import DateTimeField from '../../src/components/ui/DateTimeField';
+import { Field, FormRow } from '../../src/components/admin/Field';
 import ImagePickerField from '../../src/components/admin/ImagePickerField';
 import { useEventsInfinite, eventService } from '../../src/features/events/eventService';
 import { useEntityMutations } from '../../src/hooks/useEntityMutations';
 import { useToast } from '../../src/components/ui/Toast';
-import { toDateInput } from '../../src/utils/format';
+import { formatDateTime, fromPickerState, toPickerState, today } from '../../src/utils/format';
 
 const EMPTY = {
   title: '',
   description: '',
-  date: toDateInput(new Date()),
+  date: today(),
+  time: null,
   location: '',
   media: { url: null, file: null },
 };
@@ -38,7 +40,7 @@ export default function AdminEvents() {
   const [deleting, setDeleting] = useState(null);
 
   const openCreate = () => {
-    setForm({ ...EMPTY, date: toDateInput(new Date()), media: { url: null, file: null } });
+    setForm({ ...EMPTY, date: today(), media: { url: null, file: null } });
     setEditingId(null);
     setModalOpen(true);
   };
@@ -47,7 +49,7 @@ export default function AdminEvents() {
     setForm({
       title: event.title || '',
       description: event.description || '',
-      date: toDateInput(event.date),
+      ...toPickerState(event.date),
       location: event.location || '',
       media: { url: event.bannerUrl || null, file: null },
     });
@@ -63,7 +65,7 @@ export default function AdminEvents() {
     const fields = {
       title: form.title.trim(),
       description: form.description.trim(),
-      date: form.date,
+      date: fromPickerState(form.date, form.time),
       location: form.location,
       ...(form.media.file ? {} : { bannerUrl: form.media.url || '' }),
     };
@@ -85,7 +87,7 @@ export default function AdminEvents() {
             title={item.title}
             subtitle={item.description}
             imageUrl={item.bannerUrl}
-            meta={`${toDateInput(item.date)}${item.location ? ` · ${item.location}` : ''}`}
+            meta={`${formatDateTime(item.date)}${item.location ? ` · ${item.location}` : ''}`}
             onEdit={() => openEdit(item)}
             onDelete={() => setDeleting(item)}
           />
@@ -114,9 +116,17 @@ export default function AdminEvents() {
             onChangeText={(v) => setForm((f) => ({ ...f, description: v }))}
           />
         </Field>
-        <Field label="Date *" hint="Format: YYYY-MM-DD">
-          <Input placeholder="2026-03-12" value={form.date} onChangeText={(v) => setForm((f) => ({ ...f, date: v }))} />
-        </Field>
+        <FormRow>
+          <DateTimeField label="Date" required mode="date" value={form.date} onChange={(d) => setForm((f) => ({ ...f, date: d }))} />
+          <DateTimeField
+            label="Time"
+            mode="time"
+            clearable
+            placeholder="Optional"
+            value={form.time}
+            onChange={(t) => setForm((f) => ({ ...f, time: t }))}
+          />
+        </FormRow>
         <Field label="Location">
           <Input placeholder="School auditorium" value={form.location} onChangeText={(v) => setForm((f) => ({ ...f, location: v }))} />
         </Field>

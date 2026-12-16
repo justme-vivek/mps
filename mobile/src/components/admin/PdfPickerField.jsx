@@ -42,13 +42,14 @@ export default function PdfPickerField({ label = 'PDF attachment', value, onChan
           {value?.name || value?.url || 'No PDF attached'}
         </Text>
       </View>
-      <View className="mt-2 flex-row" style={{ gap: 10 }}>
+      <View className="mt-2 flex-row flex-wrap" style={{ gap: 10 }}>
         <Pressable
           onPress={handleDevicePick}
           disabled={uploading}
           accessibilityRole="button"
           accessibilityLabel="Upload PDF from device"
-          className="min-h-[44px] flex-1 flex-row items-center justify-center rounded-xl border-[1.5px] border-line bg-surface"
+          className="min-h-[44px] flex-row items-center justify-center rounded-xl border-[1.5px] border-line bg-surface px-3"
+          style={{ flexGrow: 1, flexBasis: 130 }}
         >
           <Upload size={16} color={colors.pen} />
           <Text className="ml-1.5 text-[14px] font-bold text-primary">{uploading ? 'Uploading…' : 'Device'}</Text>
@@ -57,7 +58,8 @@ export default function PdfPickerField({ label = 'PDF attachment', value, onChan
           onPress={() => setLibraryOpen(true)}
           accessibilityRole="button"
           accessibilityLabel="Choose PDF from media library"
-          className="min-h-[44px] flex-1 flex-row items-center justify-center rounded-xl border-[1.5px] border-line bg-surface"
+          className="min-h-[44px] flex-row items-center justify-center rounded-xl border-[1.5px] border-line bg-surface px-3"
+          style={{ flexGrow: 1, flexBasis: 130 }}
         >
           <Library size={16} color={colors.pen} />
           <Text className="ml-1.5 text-[14px] font-bold text-primary">Media library</Text>

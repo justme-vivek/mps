@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ActivityIndicator, Pressable, View } from 'react-native';
 import { Image } from 'expo-image';
-import { ImagePlus, Library } from 'lucide-react-native';
+import { ImagePlus, Library, Trash2 } from 'lucide-react-native';
 import Text from '../ui/Text';
 import { ik } from '../../utils/ik';
 import { pickImage } from '../../utils/pickers';
@@ -47,7 +47,7 @@ export default function ImagePickerField({ label = 'Image', value, onChange, req
         {value?.url ? (
           <Image
             source={{ uri: ik(value.url, 'w-800,q-75') }}
-            style={{ width: '100%', height: 176 }}
+            style={{ width: '100%', aspectRatio: 16 / 9, maxHeight: 220 }}
             contentFit="cover"
             transition={200}
             accessibilityLabel={`${label} preview`}
@@ -59,13 +59,14 @@ export default function ImagePickerField({ label = 'Image', value, onChange, req
           </View>
         )}
       </View>
-      <View className="mt-2 flex-row" style={{ gap: 10 }}>
+      <View className="mt-2 flex-row flex-wrap" style={{ gap: 10 }}>
         <Pressable
           onPress={handleDevicePick}
           disabled={uploading}
           accessibilityRole="button"
           accessibilityLabel="Choose from device"
-          className="min-h-[44px] flex-1 flex-row items-center justify-center rounded-xl border-[1.5px] border-line bg-surface"
+          className="min-h-[44px] flex-row items-center justify-center rounded-xl border-[1.5px] border-line bg-surface px-3"
+          style={{ flexGrow: 1, flexBasis: 130 }}
         >
           {uploading ? (
             <ActivityIndicator size="small" color={colors.pen} />
@@ -80,11 +81,24 @@ export default function ImagePickerField({ label = 'Image', value, onChange, req
           onPress={() => setLibraryOpen(true)}
           accessibilityRole="button"
           accessibilityLabel="Choose from media library"
-          className="min-h-[44px] flex-1 flex-row items-center justify-center rounded-xl border-[1.5px] border-line bg-surface"
+          className="min-h-[44px] flex-row items-center justify-center rounded-xl border-[1.5px] border-line bg-surface px-3"
+          style={{ flexGrow: 1, flexBasis: 130 }}
         >
           <Library size={16} color={colors.pen} />
           <Text className="ml-1.5 text-[14px] font-bold text-primary">Media library</Text>
         </Pressable>
+        {value?.url ? (
+          <Pressable
+            onPress={() => onChange({ url: null, file: null })}
+            accessibilityRole="button"
+            accessibilityLabel="Remove image"
+            className="min-h-[44px] flex-row items-center justify-center rounded-xl border-[1.5px] border-line bg-surface px-3"
+            style={{ flexGrow: 1, flexBasis: 130 }}
+          >
+            <Trash2 size={16} color={colors.danger || '#B3261E'} />
+            <Text className="ml-1.5 text-[14px] font-bold text-danger">Remove</Text>
+          </Pressable>
+        ) : null}
       </View>
       <MediaPickerModal
         visible={libraryOpen}

@@ -13,9 +13,10 @@ import ImagePickerField from '../../src/components/admin/ImagePickerField';
 import { useGallery, galleryService } from '../../src/features/gallery/galleryService';
 import { useEntityMutations } from '../../src/hooks/useEntityMutations';
 import { useToast } from '../../src/components/ui/Toast';
-import { toDateInput } from '../../src/utils/format';
+import DateTimeField from '../../src/components/ui/DateTimeField';
+import { formatDate, fromPickerState, toPickerState, today } from '../../src/utils/format';
 
-const EMPTY = { title: '', category: 'General', date: '', media: { url: null, file: null } };
+const EMPTY = { title: '', category: 'General', date: today(), media: { url: null, file: null } };
 
 export default function AdminGallery() {
   const list = useGallery();
@@ -41,7 +42,7 @@ export default function AdminGallery() {
     setForm({
       title: photo.title || '',
       category: photo.category || 'General',
-      date: toDateInput(photo.date),
+      date: toPickerState(photo.date).date,
       media: { url: photo.imageUrl || null, file: null },
     });
     setEditingId(photo._id);
@@ -60,7 +61,7 @@ export default function AdminGallery() {
     const fields = {
       title: form.title.trim(),
       category: form.category.trim() || 'General',
-      ...(form.date ? { date: form.date } : {}),
+      ...(form.date ? { date: fromPickerState(form.date) } : {}),
       ...(form.media.file ? {} : { imageUrl: form.media.url }),
     };
     const payload = { fields, file: form.media.file };
@@ -80,7 +81,7 @@ export default function AdminGallery() {
           <EntityCard
             title={item.title}
             imageUrl={item.imageUrl}
-            meta={`${item.category || 'General'} · ${toDateInput(item.date)}`}
+            meta={`${item.category || 'General'} · ${formatDate(item.date)}`}
             onEdit={() => openEdit(item)}
             onDelete={() => setDeleting(item)}
           />
@@ -103,9 +104,7 @@ export default function AdminGallery() {
         <Field label="Category" hint="Photos are grouped by category in the app">
           <Input placeholder="General / Sports / Cultural…" value={form.category} onChangeText={(v) => setForm((f) => ({ ...f, category: v }))} />
         </Field>
-        <Field label="Date" hint="Defaults to today">
-          <Input placeholder="YYYY-MM-DD" value={form.date} onChangeText={(v) => setForm((f) => ({ ...f, date: v }))} />
-        </Field>
+        <DateTimeField label="Date" mode="date" value={form.date} onChange={(d) => setForm((f) => ({ ...f, date: d }))} />
         <ImagePickerField label="Photo" required value={form.media} onChange={(media) => setForm((f) => ({ ...f, media }))} />
       </FormModal>
 

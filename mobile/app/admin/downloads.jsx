@@ -15,7 +15,7 @@ import { useEntityMutations } from '../../src/hooks/useEntityMutations';
 import { pickPdf } from '../../src/utils/pickers';
 import { useToast } from '../../src/components/ui/Toast';
 import { apiErrorMessage } from '../../src/services/api';
-import { toDateInput } from '../../src/utils/format';
+import { formatDate } from '../../src/utils/format';
 
 export default function AdminDownloads() {
   const toast = useToast();
@@ -76,7 +76,7 @@ export default function AdminDownloads() {
                 <View className="mt-1 flex-row items-center" style={{ gap: 6 }}>
                   <Badge label={item.category || 'General'} tone="neutral" />
                   <Text className="text-[12px] text-ink-muted">{item.downloadCount} downloads</Text>
-                  <Text className="text-[12px] text-ink-faint">· {toDateInput(item.createdAt)}</Text>
+                  <Text className="text-[12px] text-ink-faint">· {formatDate(item.createdAt)}</Text>
                 </View>
               </View>
               <Pressable

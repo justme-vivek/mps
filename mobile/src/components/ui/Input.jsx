@@ -13,7 +13,7 @@ export default function Input({ label, error, secure = false, className = '', on
   const [focused, setFocused] = useState(false);
   const border = error ? 'border-danger' : focused ? 'border-primary' : 'border-line';
   return (
-    <View className={`mb-4 ${className}`}>
+    <View className={`${/\bmb-/.test(className) ? '' : 'mb-4'} ${className}`}>
       {label ? <Text className="mb-1.5 text-[14px] font-bold text-ink-soft">{label}</Text> : null}
       <View className={`flex-row items-center rounded-xl border-[1.5px] bg-surface px-4 ${border}`}>
         <TextInput

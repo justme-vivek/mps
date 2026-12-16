@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import Text from '../src/components/ui/Text';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useRouter } from 'expo-router';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import AuthLayout from '../src/components/ui/AuthLayout';
 import Input from '../src/components/ui/Input';
 import Button from '../src/components/ui/Button';
 import { useAuth } from '../src/features/auth/AuthContext';
@@ -72,10 +72,7 @@ export default function Login() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-surface-alt">
-      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} className="flex-1">
-        <ScrollView keyboardShouldPersistTaps="handled" contentContainerClassName="flex-grow justify-center px-6 py-8">
-         <View className="w-full self-center" style={{ maxWidth: 440 }}>
+    <AuthLayout center>
           <View className="mb-8 items-center">
             <View className="h-20 w-20 items-center justify-center rounded-[24px] bg-primary-700">
               <Text className="font-serif text-[40px] text-accent">M</Text>
@@ -192,9 +189,6 @@ export default function Login() {
           >
             <Text className="text-[15px] font-bold text-ink-muted">Continue browsing as guest</Text>
           </Pressable>
-         </View>
-        </ScrollView>
-      </KeyboardAvoidingView>
-    </SafeAreaView>
+    </AuthLayout>
   );
 }

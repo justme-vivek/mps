@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, TextInput, View } from 'react-native';
 import Text from '../src/components/ui/Text';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import AuthLayout from '../src/components/ui/AuthLayout';
 import { ChevronLeft } from 'lucide-react-native';
 import { useAuth } from '../src/features/auth/AuthContext';
 import { useToast } from '../src/components/ui/Toast';
@@ -117,8 +117,7 @@ export default function OtpVerify() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-surface-alt">
-      <View className="w-full flex-1 self-center px-6" style={{ maxWidth: 480 }}>
+    <AuthLayout maxWidth={480}>
         <Pressable
           onPress={() => router.back()}
           hitSlop={8}
@@ -178,7 +177,6 @@ export default function OtpVerify() {
             </Pressable>
           )}
         </View>
-      </View>
-    </SafeAreaView>
+    </AuthLayout>
   );
 }

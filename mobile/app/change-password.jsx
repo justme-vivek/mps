@@ -5,7 +5,7 @@ import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useRouter } from 'expo-router';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import AuthLayout from '../src/components/ui/AuthLayout';
 import { ChevronLeft } from 'lucide-react-native';
 import Input from '../src/components/ui/Input';
 import Button from '../src/components/ui/Button';
@@ -64,8 +64,7 @@ export default function ChangePassword() {
   if (!user) return null;
 
   return (
-    <SafeAreaView className="flex-1 bg-surface-alt">
-      <View className="w-full flex-1 self-center px-6" style={{ maxWidth: 480 }}>
+    <AuthLayout maxWidth={480}>
         <Pressable
           onPress={() => router.back()}
           hitSlop={8}
@@ -117,7 +116,6 @@ export default function ChangePassword() {
             devices are logged out.
           </Text>
         </View>
-      </View>
-    </SafeAreaView>
+    </AuthLayout>
   );
 }

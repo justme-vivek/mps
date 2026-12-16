@@ -6,6 +6,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import AuthLayout from '../src/components/ui/AuthLayout';
 import { CheckCircle2 } from 'lucide-react-native';
 import Input from '../src/components/ui/Input';
 import Button from '../src/components/ui/Button';
@@ -66,8 +67,7 @@ export default function NewPassword() {
   }
 
   return (
-    <SafeAreaView className="flex-1 bg-surface-alt">
-      <View className="w-full flex-1 justify-center self-center px-6" style={{ maxWidth: 480 }}>
+    <AuthLayout center maxWidth={480}>
         <View className="mb-6 items-center">
           <View className="h-16 w-16 items-center justify-center rounded-full bg-success-50">
             <CheckCircle2 size={30} color="#0F6B38" />
@@ -113,7 +113,6 @@ export default function NewPassword() {
         <Text className="mt-4 text-center text-[12px] text-ink-faint">
           Saving signs you out everywhere and the old password stops working.
         </Text>
-      </View>
-    </SafeAreaView>
+    </AuthLayout>
   );
 }

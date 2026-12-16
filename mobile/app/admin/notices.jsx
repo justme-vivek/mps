@@ -14,12 +14,13 @@ import PdfPickerField from '../../src/components/admin/PdfPickerField';
 import { useNoticesInfinite, noticeService } from '../../src/features/notices/noticeService';
 import { useEntityMutations } from '../../src/hooks/useEntityMutations';
 import { useToast } from '../../src/components/ui/Toast';
-import { toDateInput } from '../../src/utils/format';
+import DateTimeField from '../../src/components/ui/DateTimeField';
+import { formatDate, fromPickerState, toPickerState, today } from '../../src/utils/format';
 
 const EMPTY = {
   title: '',
   content: '',
-  date: '',
+  date: today(),
   isImportant: false,
   isPinned: false,
   published: true,
@@ -41,7 +42,7 @@ export default function AdminNotices() {
   const [deleting, setDeleting] = useState(null);
 
   const openCreate = () => {
-    setForm({ ...EMPTY, date: toDateInput(new Date()), pdf: { url: null, file: null, name: null } });
+    setForm({ ...EMPTY, date: today(), pdf: { url: null, file: null, name: null } });
     setEditingId(null);
     setModalOpen(true);
   };
@@ -50,7 +51,7 @@ export default function AdminNotices() {
     setForm({
       title: notice.title || '',
       content: notice.content || '',
-      date: toDateInput(notice.date),
+      date: toPickerState(notice.date).date,
       isImportant: !!notice.isImportant,
       isPinned: !!notice.isPinned,
       published: notice.status !== 'draft',
@@ -68,7 +69,7 @@ export default function AdminNotices() {
     const fields = {
       title: form.title.trim(),
       content: form.content.trim(),
-      date: form.date || undefined,
+      date: fromPickerState(form.date),
       isImportant: form.isImportant,
       isPinned: form.isPinned,
       status: form.published ? 'published' : 'draft',
@@ -90,7 +91,7 @@ export default function AdminNotices() {
           <EntityCard
             title={item.title}
             subtitle={item.content}
-            meta={`${item.status === 'draft' ? 'Draft' : 'Published'} · ${toDateInput(item.date)}`}
+            meta={`${item.status === 'draft' ? 'Draft' : 'Published'} · ${formatDate(item.date)}`}
             badges={
               <>
                 {item.isPinned ? <Badge label="Pinned" tone="accent" /> : null}
@@ -126,9 +127,7 @@ export default function AdminNotices() {
             onChangeText={(v) => setForm((f) => ({ ...f, content: v }))}
           />
         </Field>
-        <Field label="Date" hint="Defaults to today">
-          <Input placeholder="YYYY-MM-DD" value={form.date} onChangeText={(v) => setForm((f) => ({ ...f, date: v }))} />
-        </Field>
+        <DateTimeField label="Date" mode="date" value={form.date} onChange={(d) => setForm((f) => ({ ...f, date: d }))} />
         <SwitchRow
           label="Important"
           description="Highlights the notice with a red badge"
