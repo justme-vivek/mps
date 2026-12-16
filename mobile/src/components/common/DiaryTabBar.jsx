@@ -28,13 +28,20 @@ const WIDE_TABS = [
 // Detail screens highlight the tab they belong to.
 const PARENT_TAB = { 'notices/[id]': 'notices', 'events/[id]': 'events', favorites: 'more', profile: 'more' };
 
-function useTabPress(state, navigation) {
+function useTabPress(state, navigation, descriptors) {
+  const router = useRouter();
   return (name) => {
     const route = state.routes.find((r) => r.name === name);
     if (!route) return;
     const focused = state.routes[state.index].name === name;
-    const event = navigation.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
-    if (!focused && !event.defaultPrevented) navigation.navigate(route.name, route.params);
+    // expo-router 58 may omit `navigation` on the tabBar props; fall back to the route's own navigation.
+    const nav = navigation || descriptors?.[route.key]?.navigation;
+    if (nav?.emit) {
+      const event = nav.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
+      if (!focused && !event.defaultPrevented) nav.navigate(route.name, route.params);
+    } else if (!focused) {
+      router.navigate(name === 'index' ? '/' : `/${name}`);
+    }
   };
 }
 
@@ -155,9 +162,9 @@ function TopBar({ activeKey, press }) {
 }
 
 /** Custom tab bar for the (user) group: bottom on phones, top on laptops. */
-export default function DiaryTabBar({ state, navigation }) {
+export default function DiaryTabBar({ state, navigation, descriptors }) {
   const { isWide } = useBreakpoint();
-  const press = useTabPress(state, navigation);
+  const press = useTabPress(state, navigation, descriptors);
   const current = state.routes[state.index].name;
   const activeKey = PARENT_TAB[current] || current;
   return isWide ? <TopBar activeKey={activeKey} press={press} /> : <BottomBar activeKey={activeKey} press={press} />;

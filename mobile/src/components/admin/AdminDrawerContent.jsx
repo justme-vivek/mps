@@ -1,7 +1,7 @@
 import React from 'react';
 import { View } from 'react-native';
 import Text from '../ui/Text';
-import { DrawerContentScrollView, DrawerItemList } from '@react-navigation/drawer';
+import { DrawerContentScrollView, DrawerItemList } from 'expo-router/drawer';
 import { colors } from '../../theme/tokens';
 
 /** Navy sidebar: school monogram, then the admin sections. */
