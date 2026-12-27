@@ -17,3 +17,8 @@ stats.html
 # OS files
 .DS_Store
 Thumbs.db
+
+# e2e
+e2e/web/shots/
+e2e/web/node_modules/
+mobile/dist/

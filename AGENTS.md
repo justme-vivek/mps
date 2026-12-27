@@ -56,9 +56,10 @@ Binding for every human and AI contributor. Facts about the project live in `MEM
 | Backend syntax | Automated (CI) | `node --check` on all backend files |
 | Mobile build (web + Android bundles) | Automated (CI) | `npx expo export` |
 | Dependency security | Automated (CI, non-blocking) | `npm audit --audit-level=high` |
-| Browser tests (guest, admin, responsive, forms, offline, a11y) | Exists, not yet in repo | move into `e2e/web` (plan Phase 5) |
-| Backend tests | Not configured | `node --test` (plan Phase 5) |
-| Lint / formatting | Not configured | needs ESLint + Prettier approval (new dev tools) |
+| Browser tests (guest, admin, responsive, forms, offline, a11y, upload) | In repo, run locally (mock API) | `e2e/web/README.md` |
+| Backend tests | Automated (CI) | `cd backend && npm test` (node:test) |
+| Lint | Automated (CI) | `cd mobile && npm run lint` (ESLint 9 + eslint-config-expo) |
+| Formatting | Not configured | Prettier needs owner approval (new tool) |
 | Type check | Not applicable | JavaScript-only by rule |
 
 ## 5. Agent roles (run in this order; each hands off in writing)

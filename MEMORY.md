@@ -57,11 +57,16 @@ See `WORKFLOWS.md`.
 Credentials were pasted into chat early on: rotate the Atlas user password, JWT secret, ImageKit private key and SMTP app password, and set Atlas AI client access to Disabled. The app is not yet deployed and was not tested on a physical phone beyond the owner's Expo Go checks.
 
 ## Skills and MCP audit (recorded 2026-12-27)
-- **Ponytail / RTK:** not installed and not offered in this account's skill list. Not needed; recorded as unavailable.
+- **Ponytail:** available as an account skill (smallest complete change; each reply ends with what was skipped and the risk). **RTK (Rust Token Killer) v1.4.0:** installed on the owner's PC and hooked into Claude Code via `rtk init -g`; takes effect after restarting Claude Code. Check with `rtk gain`.
 - **Project-relevant skills:** frontend-design (only if the design is deliberately changed), docs (plans/guides), skill-creator (if the engineering standard becomes a skill), project-init (this scaffold).
 - **Relevant MCP servers:** MongoDB Atlas (database checks; keep scoped to the MPS cluster, read-only use preferred), the VS Code bridge (local files and git), memory (project subtree only).
 - **Not relevant to MPS:** Canva, charts/widgets, claude-artifacts publishing, browser/computer control. They are account-level connectors; disable them for this project if you want a smaller tool list.
 - **GitHub skills:** none installed under `skills/` yet.
+
+## Quality tooling (added 2026-12-28)
+- ESLint 9 + `eslint-config-expo` in `mobile/` (`npm run lint`); three React-compiler rules are off in `eslint.config.js`.
+- Backend `npm test` (node:test) in `backend/tests`; browser suites in `e2e/web`.
+- Accepted risk: mobile `npm audit` high findings come from `react-native-svg` -> `css-select` -> `domutils`; no safe fix (`--force` breaks). Build/SVG-parse only, no user SVG.
 
 ## Related files
 `AGENTS.md` rules · `DECISIONS.md` choices · `WORKFLOWS.md` commands · `references/` library notes · `docs/ENGINEERING_PLAN.md` plan · `backend/README.md` API details.

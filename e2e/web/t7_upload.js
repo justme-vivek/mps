@@ -1,0 +1,10 @@
+const L=require('./lib');const fs=require('fs');
+(async()=>{const b=await L.chromium.launch();const {pg}=await L.newPage(b,1280,800);
+await L.login(pg,'admin@mps.test');await L.nav(pg,'Media');await pg.waitForTimeout(800);
+const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==','base64');fs.writeFileSync('./shots/probe.png',png);
+let req=null;pg.on('request',r=>{if(r.method()==='POST'&&/\/media$/.test(r.url()))req=r});
+const [fc]=await Promise.all([pg.waitForEvent('filechooser',{timeout:8000}).catch(()=>null),pg.getByRole('button',{name:/Upload image/i}).first().click()]);
+console.log('filechooser opened:',!!fc);if(fc)await fc.setFiles('./shots/probe.png');
+await pg.waitForTimeout(2000);
+if(req){const h=req.headers();const d=req.postDataBuffer();console.log('content-type:',h['content-type']);console.log('has filename part:',d&&d.includes(Buffer.from('filename="probe.png"')),'png bytes in body:',d&&d.includes(png.subarray(0,8)));}else console.log('NO upload request sent');
+console.log('errors:',pg.errors);await b.close();})();

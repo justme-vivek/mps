@@ -29,10 +29,11 @@ cd mobile && npx expo-doctor                                               # pro
 cd backend && node --check server.js                                       # syntax; CI checks every file
 npm audit --audit-level=high --prefix backend
 ```
-Browser regression suites (guest, admin, responsive 360x640..1920x1080, forms, accessibility, offline) currently live outside the repo with a mock API; they move to `e2e/web` in plan Phase 5. Until then ask for them to be re-run.
-
-## Test (not configured yet)
-No unit or API tests exist. Plan: `node --test` in `backend/tests` and Playwright in `e2e/web` (`docs/ENGINEERING_PLAN.md`, Phase 5).
+```bash
+cd mobile && npm run lint            # ESLint (0 errors expected; warnings are known)
+cd backend && npm test               # node:test unit tests (upload validation, pagination)
+```
+Browser regression suites (guest, admin, responsive 360x640..1920x1080, forms, accessibility, offline, upload) live in `e2e/web` and run against a mock API; they are not in CI. Steps are in `e2e/web/README.md` (export the web bundle, start the mock and static servers, run the suites).
 
 ## Debug
 - App shows "offline": check `mobile/.env` URL (LAN IP, not localhost), backend running, same Wi-Fi, Windows firewall allows Node on the network profile in use, then `npx expo start -c`.

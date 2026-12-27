@@ -26,6 +26,10 @@ jobs:
           npm ci
           find . -name '*.js' -not -path './node_modules/*' -print0 | xargs -0 -n1 node --check
 
+      - name: Backend unit tests
+        working-directory: backend
+        run: npm test
+
       - name: Backend dependency audit (non-blocking)
         working-directory: backend
         run: npm audit --audit-level=high || true
@@ -33,6 +37,10 @@ jobs:
       - name: Mobile install
         working-directory: mobile
         run: npm ci --legacy-peer-deps
+
+      - name: Mobile lint
+        working-directory: mobile
+        run: npm run lint
 
       - name: Mobile dependency audit (non-blocking)
         working-directory: mobile

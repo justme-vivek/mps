@@ -15,7 +15,7 @@ import {
   registerInitiate,
   registerVerify,
 } from '../src/features/auth/authService';
-import { takePendingAuth } from '../src/utils/pendingAuth';
+import { setPendingAuth, takePendingAuth } from '../src/utils/pendingAuth';
 
 /**
  * Reusable OTP screen for all three flows:

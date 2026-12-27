@@ -1,0 +1,20 @@
+{
+  "name": "mps-e2e-web",
+  "private": true,
+  "description": "Browser tests for the MPS web build, run against a mock API (no database needed)",
+  "scripts": {
+    "mock": "node mock.js",
+    "serve": "node static.js ../../mobile/dist",
+    "guest": "node t1_guest.js",
+    "admin": "node t2_auth_admin.js",
+    "responsive": "node t3_responsive.js",
+    "a11y": "node t4_a11y_perf.js",
+    "resilience": "node t5_resilience.js",
+    "forms": "node t6_forms.js",
+    "upload": "node t7_upload.js"
+  },
+  "dependencies": {
+    "axe-core": "^4.14.1",
+    "playwright": "^1.50.0"
+  }
+}

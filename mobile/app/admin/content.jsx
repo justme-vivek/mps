@@ -63,7 +63,6 @@ export default function AdminContent() {
         style={{ flex: 1 }}
         data={SECTIONS}
         keyExtractor={(item) => item.id}
-        style={{ flex: 1 }}
         contentContainerStyle={{ paddingBottom: 60 }}
         showsVerticalScrollIndicator={false}
         renderItem={({ item }) => (
