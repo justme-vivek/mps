@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [fix/web-test-findings]
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Secrets are not tracked
+        run: |
+          if git ls-files | grep -E '(^|/)\.env($|\.)' | grep -vE '\.env\.example$'; then
+            echo "A .env file is tracked"; exit 1
+          fi
+
+      - name: Backend install and syntax check
+        working-directory: backend
+        run: |
+          npm ci
+          find . -name '*.js' -not -path './node_modules/*' -print0 | xargs -0 -n1 node --check
+
+      - name: Backend dependency audit (non-blocking)
+        working-directory: backend
+        run: npm audit --audit-level=high || true
+
+      - name: Mobile install
+        working-directory: mobile
+        run: npm ci --legacy-peer-deps
+
+      - name: Mobile dependency audit (non-blocking)
+        working-directory: mobile
+        run: npm audit --audit-level=high || true
+
+      - name: Build web bundle
+        working-directory: mobile
+        run: npx expo export --platform web --output-dir /tmp/mps-web
+
+      - name: Build Android bundle
+        working-directory: mobile
+        run: npx expo export --platform android --output-dir /tmp/mps-android
