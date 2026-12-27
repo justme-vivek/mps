@@ -65,57 +65,58 @@ export default function ChangePassword() {
 
   return (
     <AuthLayout maxWidth={480}>
-        <Pressable
-          onPress={() => router.back()}
-          hitSlop={8}
-          className="mt-2 h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-line bg-surface"
-        >
-          <ChevronLeft size={22} color="#1B2A59" />
-        </Pressable>
+      <Pressable
+        onPress={() => router.back()}
+        hitSlop={8}
+        className="mt-2 h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-line bg-surface"
+      >
+        <ChevronLeft size={22} color="#1B2A59" />
+      </Pressable>
 
-        <Text accessibilityRole="header" className="mt-6 font-serif text-[28px] leading-9 text-ink">Change password</Text>
-        <Text className="mt-1 text-[14px] text-ink-muted">
-          We'll email a 6-digit code to <Text className="font-bold text-ink">{user.email}</Text> to confirm.
-        </Text>
+      <Text accessibilityRole="header" className="mt-6 font-serif text-[28px] leading-9 text-ink">
+        Change password
+      </Text>
+      <Text className="mt-1 text-[14px] text-ink-muted">
+        We'll email a 6-digit code to <Text className="font-bold text-ink">{user.email}</Text> to confirm.
+      </Text>
 
-        <View className="mt-6">
-          <Controller
-            control={control}
-            name="password"
-            render={({ field: { onChange, value }, fieldState: { error } }) => (
-              <Input
-                label="New password"
-                placeholder="At least 8 characters"
-                secure
-                value={value}
-                onChangeText={onChange}
-                error={error?.message}
-              />
-            )}
-          />
-          <Controller
-            control={control}
-            name="confirm"
-            render={({ field: { onChange, value }, fieldState: { error } }) => (
-              <Input
-                label="Retype new password"
-                placeholder="Repeat the new password"
-                secure
-                value={value}
-                onChangeText={onChange}
-                error={error?.message}
-              
+      <View className="mt-6">
+        <Controller
+          control={control}
+          name="password"
+          render={({ field: { onChange, value }, fieldState: { error } }) => (
+            <Input
+              label="New password"
+              placeholder="At least 8 characters"
+              secure
+              value={value}
+              onChangeText={onChange}
+              error={error?.message}
+            />
+          )}
+        />
+        <Controller
+          control={control}
+          name="confirm"
+          render={({ field: { onChange, value }, fieldState: { error } }) => (
+            <Input
+              label="Retype new password"
+              placeholder="Repeat the new password"
+              secure
+              value={value}
+              onChangeText={onChange}
+              error={error?.message}
+
               returnKeyType="go"
               onSubmitEditing={handleSubmit(onSubmit)}
             />
-            )}
-          />
-          <Button title="Continue" size="lg" className="mt-2" loading={isSubmitting} onPress={handleSubmit(onSubmit)} />
-          <Text className="mt-4 text-center text-[12px] text-ink-faint">
-            After confirming the code, the new password is saved and all signed-in
-            devices are logged out.
-          </Text>
-        </View>
+          )}
+        />
+        <Button title="Continue" size="lg" className="mt-2" loading={isSubmitting} onPress={handleSubmit(onSubmit)} />
+        <Text className="mt-4 text-center text-[12px] text-ink-faint">
+          After confirming the code, the new password is saved and all signed-in devices are logged out.
+        </Text>
+      </View>
     </AuthLayout>
   );
 }

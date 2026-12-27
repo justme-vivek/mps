@@ -23,3 +23,7 @@ Format: date — decision — reason — alternatives. Newest at the bottom.
 - 2026-12-28 — Accept the 2 high mobile audit findings (`react-native-svg` -> `css-select` -> `domutils`) — no safe fix; `npm audit fix --force` would break the app; no user-supplied SVG is parsed — forcing the downgrade.
 - 2026-12-28 — Adopt RTK (shell output compression, hook on the owner's PC) and Ponytail (smallest-change mode) — owner added both skills — none.
 - 2026-12-28 — PDF download imports `expo-file-system/legacy` — SDK 58 removed `cacheDirectory`/`downloadAsync` from the main entry — rewriting to the new `File`/`Directory` API (later).
+- 2026-12-28 — Add Prettier (owner approved), config `.prettierrc.json` (single quotes, semicolons, width 120), one mechanical reformat commit, `format:check` in CI — style was drifting across 61 files — leaving it manual.
+- 2026-12-28 — Lists without `limit` return the first 50 rows (not unbounded) and always send `X-Total-Count`; default is 50 not the planned 20 because the app has no "load more" yet and 20 would hide items — revisit when pagination UI exists. Banners, faculty, gallery and favourites do not use `findPaged` yet.
+- 2026-12-28 — Clear React Query memory and the persisted cache on login, logout and 401 — persisted roots include admin draft lists, so a shared device could show the previous account's data.
+- 2026-12-28 — Add `/health`, `/ready`, `X-Request-Id` (echoed in 500 bodies and logs), SIGTERM/SIGINT graceful shutdown and a 130 s request timeout — host health checks and traceable errors.

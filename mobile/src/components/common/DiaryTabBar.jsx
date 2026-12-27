@@ -47,7 +47,12 @@ function useTabPress(state, navigation, descriptors) {
 
 function Monogram() {
   return (
-    <View aria-hidden accessibilityElementsHidden importantForAccessibility="no-hide-descendants" className="h-10 w-10 items-center justify-center rounded-[14px] bg-primary-700">
+    <View
+      aria-hidden
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+      className="h-10 w-10 items-center justify-center rounded-[14px] bg-primary-700"
+    >
       <Text className="font-serif text-[22px] text-accent">M</Text>
     </View>
   );

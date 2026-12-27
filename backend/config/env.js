@@ -29,8 +29,6 @@ if (fs.existsSync(examplePath)) {
 
   if (missing.length > 0) {
     dotenv.config({ path: examplePath, quiet: true }); // override: false by default
-    console.warn(
-      `[env] Not set in .env — using .env.example defaults for: ${missing.join(', ')}`
-    );
+    console.warn(`[env] Not set in .env — using .env.example defaults for: ${missing.join(', ')}`);
   }
 }

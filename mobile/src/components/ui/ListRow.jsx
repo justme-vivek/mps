@@ -5,7 +5,15 @@ import { ChevronRight } from 'lucide-react-native';
 import { colors } from '../../theme/tokens';
 
 /** Tap-ready list row with title, subtitle, optional right node and chevron. */
-export default function ListRow({ title, subtitle, right = null, chevron = true, icon = null, onPress, className = '' }) {
+export default function ListRow({
+  title,
+  subtitle,
+  right = null,
+  chevron = true,
+  icon = null,
+  onPress,
+  className = '',
+}) {
   const Wrapper = onPress ? Pressable : View;
   return (
     <Wrapper

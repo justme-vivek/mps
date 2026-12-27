@@ -17,7 +17,7 @@ const getContentSection = async (req, res) => {
 const updateContentSection = async (req, res) => {
   const { sectionId } = req.params;
   const payload = req.body;
-  
+
   try {
     const updatedSection = await Content.findOneAndUpdate(
       { sectionId },

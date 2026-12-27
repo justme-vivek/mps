@@ -92,7 +92,11 @@ export default function AdminContent() {
         ) : (
           <>
             <Field label="Heading">
-              <Input placeholder="Section heading" value={form.title} onChangeText={(v) => setForm((f) => ({ ...f, title: v }))} />
+              <Input
+                placeholder="Section heading"
+                value={form.title}
+                onChangeText={(v) => setForm((f) => ({ ...f, title: v }))}
+              />
             </Field>
             <Field label="Body text">
               <Input

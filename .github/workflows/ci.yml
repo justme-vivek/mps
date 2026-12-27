@@ -38,6 +38,10 @@ jobs:
         working-directory: mobile
         run: npm ci --legacy-peer-deps
 
+      - name: Format check
+        working-directory: mobile
+        run: npm run format:check
+
       - name: Mobile lint
         working-directory: mobile
         run: npm run lint

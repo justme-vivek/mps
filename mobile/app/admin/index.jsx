@@ -45,18 +45,33 @@ export default function AdminDashboard() {
           <StatGridSkeleton />
         </View>
       ) : (
-      <View className="mb-5 flex-row flex-wrap" style={{ gap: 10 }}>
-        {[
-          { icon: <Bell size={16} color="#2A44B8" />, value: notices?.length ?? 0, label: 'Notices', highlight: true },
-          { icon: <CalendarDays size={16} color="#6B4E00" />, value: events?.length ?? 0, label: 'Events', tone: 'accent' },
-          { icon: <Images size={16} color="#0F6B38" />, value: gallery?.length ?? 0, label: 'Photos', tone: 'success' },
-          { icon: <DownloadCloud size={16} color="#2A44B8" />, value: downloadsCount, label: 'PDF downloads' },
-        ].map((stat) => (
-          <View key={stat.label} style={{ flexGrow: 1, flexBasis: isWide ? '22%' : '45%' }}>
-            <StatCard {...stat} />
-          </View>
-        ))}
-      </View>
+        <View className="mb-5 flex-row flex-wrap" style={{ gap: 10 }}>
+          {[
+            {
+              icon: <Bell size={16} color="#2A44B8" />,
+              value: notices?.length ?? 0,
+              label: 'Notices',
+              highlight: true,
+            },
+            {
+              icon: <CalendarDays size={16} color="#6B4E00" />,
+              value: events?.length ?? 0,
+              label: 'Events',
+              tone: 'accent',
+            },
+            {
+              icon: <Images size={16} color="#0F6B38" />,
+              value: gallery?.length ?? 0,
+              label: 'Photos',
+              tone: 'success',
+            },
+            { icon: <DownloadCloud size={16} color="#2A44B8" />, value: downloadsCount, label: 'PDF downloads' },
+          ].map((stat) => (
+            <View key={stat.label} style={{ flexGrow: 1, flexBasis: isWide ? '22%' : '45%' }}>
+              <StatCard {...stat} />
+            </View>
+          ))}
+        </View>
       )}
 
       <SectionHeader title="Quick actions" />

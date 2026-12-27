@@ -1,11 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const {
-  getFavorites,
-  getFavoriteIds,
-  toggleFavorite,
-  deleteFavorite,
-} = require('../controllers/favoriteController');
+const { getFavorites, getFavoriteIds, toggleFavorite, deleteFavorite } = require('../controllers/favoriteController');
 const { protect } = require('../middleware/auth');
 
 // All favourite endpoints require a logged-in account (user or admin)

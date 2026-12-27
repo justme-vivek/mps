@@ -35,7 +35,12 @@ export default function NoticesScreen() {
         {(notices) => (
           <>
             {notices.map((item, i) => (
-              <NoticeCard key={item._id} notice={item} first={i === 0} onPress={() => router.push(`/notices/${item._id}`)} />
+              <NoticeCard
+                key={item._id}
+                notice={item}
+                first={i === 0}
+                onPress={() => router.push(`/notices/${item._id}`)}
+              />
             ))}
             <LoadMoreFooter list={list} skeleton={<DiaryRowSkeleton count={2} />} />
           </>

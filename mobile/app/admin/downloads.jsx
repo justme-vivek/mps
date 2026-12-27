@@ -56,43 +56,40 @@ export default function AdminDownloads() {
         className="mb-4 min-h-[48px] flex-row items-center justify-center rounded-2xl border-[1.5px] border-primary-700 bg-primary-600"
       >
         <Upload size={16} color="#FFFFFF" />
-        <Text className="ml-2 text-[14px] font-bold text-white">
-          {uploading ? 'Uploading…' : 'Publish a PDF'}
-        </Text>
+        <Text className="ml-2 text-[14px] font-bold text-white">{uploading ? 'Uploading…' : 'Publish a PDF'}</Text>
       </Pressable>
 
       <AdminList
         list={list}
         skeleton={<CardSkeleton count={4} />}
         renderItem={({ item }) => (
-            <View className="mb-3 flex-row items-center rounded-card border-[1.5px] border-line bg-surface p-3.5">
-              <View className="mr-3 h-11 w-11 items-center justify-center rounded-2xl bg-danger-50">
-                <FileText size={20} color={colors.danger} />
-              </View>
-              <View className="flex-1">
-                <Text className="text-[15px] font-bold text-ink" numberOfLines={1}>
-                  {item.title}
-                </Text>
-                <View className="mt-1 flex-row items-center" style={{ gap: 6 }}>
-                  <Badge label={item.category || 'General'} tone="neutral" />
-                  <Text className="text-[12px] text-ink-muted">{item.downloadCount} downloads</Text>
-                  <Text className="text-[12px] text-ink-faint">· {formatDate(item.createdAt)}</Text>
-                </View>
-              </View>
-              <Pressable
-                onPress={() => setDeleting(item)}
-                accessibilityRole="button"
-                accessibilityLabel={`Delete ${item.title}`}
-                className="ml-2 h-11 w-11 items-center justify-center rounded-full bg-danger-50"
-              >
-                <Trash2 size={18} color={colors.danger} />
-              </Pressable>
+          <View className="mb-3 flex-row items-center rounded-card border-[1.5px] border-line bg-surface p-3.5">
+            <View className="mr-3 h-11 w-11 items-center justify-center rounded-2xl bg-danger-50">
+              <FileText size={20} color={colors.danger} />
             </View>
+            <View className="flex-1">
+              <Text className="text-[15px] font-bold text-ink" numberOfLines={1}>
+                {item.title}
+              </Text>
+              <View className="mt-1 flex-row items-center" style={{ gap: 6 }}>
+                <Badge label={item.category || 'General'} tone="neutral" />
+                <Text className="text-[12px] text-ink-muted">{item.downloadCount} downloads</Text>
+                <Text className="text-[12px] text-ink-faint">· {formatDate(item.createdAt)}</Text>
+              </View>
+            </View>
+            <Pressable
+              onPress={() => setDeleting(item)}
+              accessibilityRole="button"
+              accessibilityLabel={`Delete ${item.title}`}
+              className="ml-2 h-11 w-11 items-center justify-center rounded-full bg-danger-50"
+            >
+              <Trash2 size={18} color={colors.danger} />
+            </Pressable>
+          </View>
         )}
-        empty={<EmptyState
-              title="No downloads yet"
-              message="Publish admission forms, circulars and syllabi as PDFs."
-            />}
+        empty={
+          <EmptyState title="No downloads yet" message="Publish admission forms, circulars and syllabi as PDFs." />
+        }
       />
 
       <ConfirmDialog

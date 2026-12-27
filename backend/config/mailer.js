@@ -10,8 +10,7 @@ const nodemailer = require('nodemailer');
  * responses so the whole flow is testable without an email provider.
  * In production without SMTP the API fails loudly instead of leaking codes.
  */
-const smtpConfigured = () =>
-  !!(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
+const smtpConfigured = () => !!(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
 
 const isDev = () => process.env.NODE_ENV !== 'production';
 

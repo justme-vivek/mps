@@ -25,7 +25,16 @@ export const queryClient = new QueryClient({
 });
 
 /** Public, non-sensitive content that is safe to keep for offline reading. */
-const PERSISTED_ROOTS = new Set(['notices', 'events', 'gallery', 'banners', 'downloads', 'faculty', 'content', 'settings']);
+const PERSISTED_ROOTS = new Set([
+  'notices',
+  'events',
+  'gallery',
+  'banners',
+  'downloads',
+  'faculty',
+  'content',
+  'settings',
+]);
 
 export const persister = createAsyncStoragePersister({
   storage: AsyncStorage,
@@ -41,4 +50,3 @@ export const persistOptions = {
     shouldDehydrateQuery: (q) => q.state.status === 'success' && PERSISTED_ROOTS.has(q.queryKey[0]),
   },
 };
-

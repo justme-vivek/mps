@@ -2,7 +2,10 @@ const test = require('node:test');
 const assert = require('node:assert');
 const { validateUpload } = require('../utils/imageValidation');
 
-const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
+const PNG = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==',
+  'base64'
+);
 const PDF = Buffer.from('%PDF-1.4\n%test');
 
 test('accepts a real PNG and a real PDF', () => {

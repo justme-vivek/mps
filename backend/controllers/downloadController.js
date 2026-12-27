@@ -97,11 +97,7 @@ const deleteDownload = async (req, res) => {
 // @access  Private (any logged-in user)
 const incrementDownloadCount = async (req, res) => {
   try {
-    const download = await Download.findByIdAndUpdate(
-      req.params.id,
-      { $inc: { downloadCount: 1 } },
-      { new: true }
-    );
+    const download = await Download.findByIdAndUpdate(req.params.id, { $inc: { downloadCount: 1 } }, { new: true });
     if (!download) return res.status(404).json({ message: 'Download not found' });
     res.json({ downloadCount: download.downloadCount });
   } catch (error) {

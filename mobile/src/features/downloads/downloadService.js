@@ -13,8 +13,7 @@ const create = async ({ fields, file }) =>
 const update = async ({ id, fields, file }) =>
   (await api.put(`/downloads/${id}`, buildUploadPayload(fields, 'file', file))).data;
 const remove = async (id) => (await api.delete(`/downloads/${id}`)).data;
-const incrementDownload = async (id) =>
-  (await api.post(`/downloads/${id}/download`)).data;
+const incrementDownload = async (id) => (await api.post(`/downloads/${id}/download`)).data;
 
 export const downloadService = { keys, fetchAll, create, update, remove, incrementDownload };
 

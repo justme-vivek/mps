@@ -118,65 +118,67 @@ export default function OtpVerify() {
 
   return (
     <AuthLayout maxWidth={480}>
-        <Pressable
-          onPress={() => router.back()}
-          hitSlop={8}
-          className="mt-2 h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-line bg-surface"
-        >
-          <ChevronLeft size={22} color="#1B2A59" />
-        </Pressable>
+      <Pressable
+        onPress={() => router.back()}
+        hitSlop={8}
+        className="mt-2 h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-line bg-surface"
+      >
+        <ChevronLeft size={22} color="#1B2A59" />
+      </Pressable>
 
-        <Text accessibilityRole="header" className="mt-6 font-serif text-[28px] leading-9 text-ink">Enter the code</Text>
-        <Text className="mt-1 text-[14px] leading-5 text-ink-muted">
-          We sent a 6-digit code to{'\n'}
-          <Text className="font-bold text-ink">{email}</Text>
-        </Text>
+      <Text accessibilityRole="header" className="mt-6 font-serif text-[28px] leading-9 text-ink">
+        Enter the code
+      </Text>
+      <Text className="mt-1 text-[14px] leading-5 text-ink-muted">
+        We sent a 6-digit code to{'\n'}
+        <Text className="font-bold text-ink">{email}</Text>
+      </Text>
 
-        {/* 6 code boxes — the real input sits invisibly on top */}
-        <View className="relative mt-8">
-          <TextInput
-            value={code}
-            onChangeText={handleChange}
-            keyboardType="number-pad"
-            textContentType="oneTimeCode"
-            maxLength={6}
-            autoFocus
-            editable={!busy}
-            className="absolute inset-0 h-14 opacity-0"
-          />
-          <View className="flex-row justify-center" pointerEvents="none">
-            {[0, 1, 2, 3, 4, 5].map((i) => (
-              <View
-                key={i}
-                className={`h-14 w-11 items-center justify-center rounded-xl border-[1.5px] ${
-                  code.length === i ? 'border-primary-600 bg-primary-50' : 'border-line bg-surface'
-                }`}
-              >
-                <Text className="text-2xl font-extrabold text-ink">{code[i] ? '•' : ''}</Text>
-              </View>
-            ))}
-          </View>
+      {/* 6 code boxes — the real input sits invisibly on top */}
+      <View className="relative mt-8">
+        <TextInput
+          value={code}
+          onChangeText={handleChange}
+          keyboardType="number-pad"
+          textContentType="oneTimeCode"
+          maxLength={6}
+          autoFocus
+          editable={!busy}
+          className="absolute inset-0 h-14 opacity-0"
+        />
+        <View className="flex-row justify-center" pointerEvents="none">
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <View
+              key={i}
+              className={`h-14 w-11 items-center justify-center rounded-xl border-[1.5px] ${
+                code.length === i ? 'border-primary-600 bg-primary-50' : 'border-line bg-surface'
+              }`}
+            >
+              <Text className="text-2xl font-extrabold text-ink">{code[i] ? '•' : ''}</Text>
+            </View>
+          ))}
         </View>
+      </View>
 
-        <View className="mt-6 h-6 items-center">
-          {busy ? (
-            <ActivityIndicator color="#2A44B8" />
-          ) : (
-            <Text className="text-[13px] text-ink-faint">
-              {code.length === 6 ? 'Verifying…' : 'The code verifies automatically.'}
-            </Text>
-          )}
-        </View>
+      <View className="mt-6 h-6 items-center">
+        {busy ? (
+          <ActivityIndicator color="#2A44B8" />
+        ) : (
+          <Text className="text-[13px] text-ink-faint">
+            {code.length === 6 ? 'Verifying…' : 'The code verifies automatically.'}
+          </Text>
+        )}
+      </View>
 
-        <View className="mt-2 flex-row justify-center">
-          {resendIn > 0 ? (
-            <Text className="text-[13px] text-ink-muted">Resend code in {resendIn}s</Text>
-          ) : (
-            <Pressable onPress={onResend} disabled={busy}>
-              <Text className="text-[13px] font-bold text-primary-600">Resend code</Text>
-            </Pressable>
-          )}
-        </View>
+      <View className="mt-2 flex-row justify-center">
+        {resendIn > 0 ? (
+          <Text className="text-[13px] text-ink-muted">Resend code in {resendIn}s</Text>
+        ) : (
+          <Pressable onPress={onResend} disabled={busy}>
+            <Text className="text-[13px] font-bold text-primary-600">Resend code</Text>
+          </Pressable>
+        )}
+      </View>
     </AuthLayout>
   );
 }

@@ -59,7 +59,7 @@ Binding for every human and AI contributor. Facts about the project live in `MEM
 | Browser tests (guest, admin, responsive, forms, offline, a11y, upload) | In repo, run locally (mock API) | `e2e/web/README.md` |
 | Backend tests | Automated (CI) | `cd backend && npm test` (node:test) |
 | Lint | Automated (CI) | `cd mobile && npm run lint` (ESLint 9 + eslint-config-expo) |
-| Formatting | Not configured | Prettier needs owner approval (new tool) |
+| Formatting | Automated (CI) | `cd mobile && npm run format:check` (Prettier, covers mobile and backend; `npm run format` fixes) |
 | Type check | Not applicable | JavaScript-only by rule |
 
 ## 5. Agent roles (run in this order; each hands off in writing)

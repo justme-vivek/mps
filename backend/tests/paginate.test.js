@@ -8,7 +8,12 @@ const fakeModel = () => {
   const chain = { sort: () => chain, skip: (n) => ((calls.skip = n), chain), limit: (n) => ((calls.limit = n), chain) };
   return { calls, find: () => chain, countDocuments: async () => 120 };
 };
-const res = () => ({ headers: {}, set(k, v) { this.headers[k] = v; } });
+const res = () => ({
+  headers: {},
+  set(k, v) {
+    this.headers[k] = v;
+  },
+});
 
 test('caps limit at 50 and sets X-Total-Count', async () => {
   const m = fakeModel();
@@ -27,7 +32,11 @@ test('page below 1 is treated as page 1', async () => {
 
 test('no limit falls back to 50 and still reports the total', async () => {
   const calls = {};
-  const q = { sort: () => q, skip: (n) => ((calls.skip = n), q), limit: (n) => ((calls.limit = n), Promise.resolve(['row'])) };
+  const q = {
+    sort: () => q,
+    skip: (n) => ((calls.skip = n), q),
+    limit: (n) => ((calls.limit = n), Promise.resolve(['row'])),
+  };
   const model = { find: () => q, countDocuments: async () => 400 };
   const headers = {};
   await findPaged(model, {}, {}, { query: {} }, { set: (k, v) => (headers[k] = v) });

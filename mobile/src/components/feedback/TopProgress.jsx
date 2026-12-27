@@ -20,7 +20,12 @@ export default function TopProgress() {
   useEffect(() => {
     if (!visible) return undefined;
     const loop = Animated.loop(
-      Animated.timing(run, { toValue: 1, duration: 1100, easing: Easing.inOut(Easing.cubic), useNativeDriver: Platform.OS !== 'web' })
+      Animated.timing(run, {
+        toValue: 1,
+        duration: 1100,
+        easing: Easing.inOut(Easing.cubic),
+        useNativeDriver: Platform.OS !== 'web',
+      })
     );
     loop.start();
     return () => loop.stop();

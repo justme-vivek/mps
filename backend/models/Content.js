@@ -18,7 +18,8 @@ const contentSchema = new mongoose.Schema(
     },
   },
   {
-    timestamps: true, strict: false,
+    timestamps: true,
+    strict: false,
   }
 );
 

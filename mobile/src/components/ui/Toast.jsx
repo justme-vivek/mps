@@ -7,9 +7,21 @@ import { colors } from '../../theme/tokens';
 const ToastContext = createContext(null);
 
 const STYLES = {
-  success: { bg: 'bg-success-50 border-success/40', icon: <CheckCircle2 size={18} color={colors.success} />, text: 'text-success' },
-  error: { bg: 'bg-danger-50 border-danger/40', icon: <XCircle size={18} color={colors.danger} />, text: 'text-danger' },
-  info: { bg: 'bg-primary-50 border-primary/40', icon: <Info size={18} color={colors.pen} />, text: 'text-primary-700' },
+  success: {
+    bg: 'bg-success-50 border-success/40',
+    icon: <CheckCircle2 size={18} color={colors.success} />,
+    text: 'text-success',
+  },
+  error: {
+    bg: 'bg-danger-50 border-danger/40',
+    icon: <XCircle size={18} color={colors.danger} />,
+    text: 'text-danger',
+  },
+  info: {
+    bg: 'bg-primary-50 border-primary/40',
+    icon: <Info size={18} color={colors.pen} />,
+    text: 'text-primary-700',
+  },
 };
 
 export function ToastProvider({ children }) {
@@ -43,7 +55,9 @@ export function ToastProvider({ children }) {
           accessibilityLiveRegion="polite"
           style={{ opacity, position: 'absolute', left: 16, right: 16, top: 56, zIndex: 50, alignItems: 'center' }}
         >
-          <View className={`w-full max-w-[560px] flex-row items-center rounded-2xl border-[1.5px] px-4 py-3 ${style.bg}`}>
+          <View
+            className={`w-full max-w-[560px] flex-row items-center rounded-2xl border-[1.5px] px-4 py-3 ${style.bg}`}
+          >
             {style.icon}
             <Text className={`ml-2 flex-1 text-[14px] font-bold ${style.text}`} numberOfLines={3}>
               {toast.message}

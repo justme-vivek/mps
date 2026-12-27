@@ -34,8 +34,7 @@ const MAGIC_CHECKS = [
     ext: 'webp',
     type: 'image',
     mime: 'image/webp',
-    check: (b) =>
-      b.slice(0, 4).toString('ascii') === 'RIFF' && b.slice(8, 12).toString('ascii') === 'WEBP',
+    check: (b) => b.slice(0, 4).toString('ascii') === 'RIFF' && b.slice(8, 12).toString('ascii') === 'WEBP',
   },
   {
     ext: 'pdf',
@@ -45,8 +44,7 @@ const MAGIC_CHECKS = [
   },
 ];
 
-const getExtension = (filename = '') =>
-  (filename.includes('.') ? filename.split('.').pop() : '').toLowerCase();
+const getExtension = (filename = '') => (filename.includes('.') ? filename.split('.').pop() : '').toLowerCase();
 
 const isAllowedExtension = (ext) => ALLOWED_EXTENSIONS.includes((ext || '').toLowerCase());
 
@@ -67,7 +65,9 @@ const validateUpload = (file) => {
     return {
       ok: false,
       error:
-        'Files of type ".' + (ext || 'unknown') + '" are not allowed. Only images (jpg, jpeg, png, gif, webp) and PDF files are accepted.',
+        'Files of type ".' +
+        (ext || 'unknown') +
+        '" are not allowed. Only images (jpg, jpeg, png, gif, webp) and PDF files are accepted.',
     };
   }
 

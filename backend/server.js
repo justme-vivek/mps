@@ -106,9 +106,7 @@ app.use((error, req, res, next) => {
     return res.status(403).json({ message: 'Origin not allowed' });
   }
   if (error.message === 'INVALID_FILE_TYPE') {
-    return res
-      .status(400)
-      .json({ message: 'Only images (jpg, jpeg, png, gif, webp) and PDF files are accepted.' });
+    return res.status(400).json({ message: 'Only images (jpg, jpeg, png, gif, webp) and PDF files are accepted.' });
   }
   if (error.code === 'LIMIT_FILE_SIZE') {
     return res.status(413).json({ message: 'File too large. Maximum size is 10MB.' });

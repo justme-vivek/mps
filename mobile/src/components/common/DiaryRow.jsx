@@ -35,11 +35,7 @@ export default function DiaryRow({
       }`}
     >
       {/* the red margin line */}
-      <View
-        pointerEvents="none"
-        className="absolute bottom-0 top-0 w-[1.5px] bg-margin"
-        style={{ left: dateWidth }}
-      />
+      <View pointerEvents="none" className="absolute bottom-0 top-0 w-[1.5px] bg-margin" style={{ left: dateWidth }} />
       <Body
         onPress={onPress || undefined}
         accessibilityRole={onPress ? 'button' : undefined}

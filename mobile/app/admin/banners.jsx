@@ -87,15 +87,17 @@ export default function AdminBanners() {
             subtitle={item.subtitle}
             imageUrl={item.imageUrl}
             meta={`Order ${item.order ?? 0}`}
-            badges={<Badge label={item.isActive !== false ? 'Active' : 'Hidden'} tone={item.isActive !== false ? 'success' : 'neutral'} />}
+            badges={
+              <Badge
+                label={item.isActive !== false ? 'Active' : 'Hidden'}
+                tone={item.isActive !== false ? 'success' : 'neutral'}
+              />
+            }
             onEdit={() => openEdit(item)}
             onDelete={() => setDeleting(item)}
           />
         )}
-        empty={<EmptyState
-              title="No banners yet"
-              message="Hero banners appear at the top of the app home screen."
-            />}
+        empty={<EmptyState title="No banners yet" message="Hero banners appear at the top of the app home screen." />}
       />
 
       {/* Floating add button */}
@@ -109,16 +111,34 @@ export default function AdminBanners() {
         submitting={create.isPending || update.isPending}
       >
         <Field label="Title *">
-          <Input placeholder="e.g. Admissions Open 2026-27" value={form.title} onChangeText={(v) => setForm((f) => ({ ...f, title: v }))} />
+          <Input
+            placeholder="e.g. Admissions Open 2026-27"
+            value={form.title}
+            onChangeText={(v) => setForm((f) => ({ ...f, title: v }))}
+          />
         </Field>
         <Field label="Subtitle">
-          <Input placeholder="Supporting line" value={form.subtitle} onChangeText={(v) => setForm((f) => ({ ...f, subtitle: v }))} />
+          <Input
+            placeholder="Supporting line"
+            value={form.subtitle}
+            onChangeText={(v) => setForm((f) => ({ ...f, subtitle: v }))}
+          />
         </Field>
         <Field label="Link (optional)">
-          <Input placeholder="/notices" autoCapitalize="none" value={form.link} onChangeText={(v) => setForm((f) => ({ ...f, link: v }))} />
+          <Input
+            placeholder="/notices"
+            autoCapitalize="none"
+            value={form.link}
+            onChangeText={(v) => setForm((f) => ({ ...f, link: v }))}
+          />
         </Field>
         <Field label="Display order">
-          <Input placeholder="0" keyboardType="number-pad" value={form.order} onChangeText={(v) => setForm((f) => ({ ...f, order: v }))} />
+          <Input
+            placeholder="0"
+            keyboardType="number-pad"
+            value={form.order}
+            onChangeText={(v) => setForm((f) => ({ ...f, order: v }))}
+          />
         </Field>
         <SwitchRow
           label="Active"
@@ -126,7 +146,12 @@ export default function AdminBanners() {
           value={form.isActive}
           onChange={(v) => setForm((f) => ({ ...f, isActive: v }))}
         />
-        <ImagePickerField label="Banner image" required value={form.media} onChange={(media) => setForm((f) => ({ ...f, media }))} />
+        <ImagePickerField
+          label="Banner image"
+          required
+          value={form.media}
+          onChange={(media) => setForm((f) => ({ ...f, media }))}
+        />
       </FormModal>
 
       <ConfirmDialog

@@ -1,13 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { bindAuthToken, onUnauthorized } from '../../services/api';
 import { persister, queryClient } from '../../services/queryClient';
-import {
-  clearSession,
-  loadSession,
-  loginRequest,
-  meRequest,
-  saveSession,
-} from './authService';
+import { clearSession, loadSession, loginRequest, meRequest, saveSession } from './authService';
 
 const AuthContext = createContext(null);
 

@@ -19,9 +19,7 @@ const seedAdmin = async () => {
   const { MONGO_URI, ADMIN_NAME, ADMIN_EMAIL, ADMIN_PASSWORD, SEED_RESET_PASSWORD } = process.env;
 
   if (!MONGO_URI || !ADMIN_EMAIL || !ADMIN_PASSWORD) {
-    console.error(
-      'Missing required env vars. Please set MONGO_URI, ADMIN_EMAIL and ADMIN_PASSWORD in backend/.env'
-    );
+    console.error('Missing required env vars. Please set MONGO_URI, ADMIN_EMAIL and ADMIN_PASSWORD in backend/.env');
     process.exit(1);
   }
 

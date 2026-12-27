@@ -6,8 +6,20 @@ import Text from '../ui/Text';
 import { useNetwork } from '../../services/network';
 
 const LOOKS = {
-  offline: { bg: '#1B2A59', fg: '#FFFFFF', accent: '#FFE066', icon: WifiOff, text: "You're offline — showing saved content" },
-  slow: { bg: '#FFE066', fg: '#1B2A59', accent: '#1B2A59', icon: Hourglass, text: 'Slow connection — content may take a moment' },
+  offline: {
+    bg: '#1B2A59',
+    fg: '#FFFFFF',
+    accent: '#FFE066',
+    icon: WifiOff,
+    text: "You're offline — showing saved content",
+  },
+  slow: {
+    bg: '#FFE066',
+    fg: '#1B2A59',
+    accent: '#1B2A59',
+    icon: Hourglass,
+    text: 'Slow connection — content may take a moment',
+  },
   back: { bg: '#0F6B38', fg: '#FFFFFF', accent: '#FFFFFF', icon: CheckCircle2, text: 'Back online' },
 };
 

@@ -10,8 +10,7 @@ const MAX_SENDS_PER_HOUR = 5; // per email + purpose
 const generateCode = () => String(crypto.randomInt(100000, 1000000));
 
 // HMAC so a database leak can never reveal live codes
-const hashCode = (code) =>
-  crypto.createHmac('sha256', process.env.JWT_SECRET).update(code).digest('hex');
+const hashCode = (code) => crypto.createHmac('sha256', process.env.JWT_SECRET).update(code).digest('hex');
 
 const safeEqual = (hexA, hexB) => {
   const a = Buffer.from(hexA, 'hex');

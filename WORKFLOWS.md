@@ -30,6 +30,7 @@ cd backend && node --check server.js                                       # syn
 npm audit --audit-level=high --prefix backend
 ```
 ```bash
+cd mobile && npm run format:check   # Prettier (npm run format to fix), covers mobile and backend
 cd mobile && npm run lint            # ESLint (0 errors expected; warnings are known)
 cd backend && npm test               # node:test unit tests (upload validation, pagination)
 ```

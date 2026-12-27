@@ -13,13 +13,27 @@ import { colors } from '../../theme/tokens';
  *  Tablets / laptops: centred dialog (max 640px) that always fits the window height
  * The sheet rises with the keyboard on Android and iOS (edge-to-edge safe).
  */
-export default function FormModal({ visible, title, onClose, onSubmit, submitLabel = 'Save', submitting = false, children }) {
+export default function FormModal({
+  visible,
+  title,
+  onClose,
+  onSubmit,
+  submitLabel = 'Save',
+  submitting = false,
+  children,
+}) {
   const { isMedium, height } = useBreakpoint();
   const insets = useSafeAreaInsets();
   const maxHeight = isMedium ? Math.max(320, height - 48) : Math.round(height * 0.92);
 
   return (
-    <Modal visible={visible} animationType={isMedium ? 'fade' : 'slide'} transparent statusBarTranslucent onRequestClose={onClose}>
+    <Modal
+      visible={visible}
+      animationType={isMedium ? 'fade' : 'slide'}
+      transparent
+      statusBarTranslucent
+      onRequestClose={onClose}
+    >
       <KeyboardAvoidingView
         behavior="padding"
         className={`flex-1 bg-primary-900/60 ${isMedium ? 'items-center justify-center px-6' : 'justify-end'}`}
@@ -55,7 +69,10 @@ export default function FormModal({ visible, title, onClose, onSubmit, submitLab
             {children}
           </ScrollView>
 
-          <View className="border-t-[1.5px] border-line px-5 pt-3" style={{ paddingBottom: Math.max(insets.bottom, 16) }}>
+          <View
+            className="border-t-[1.5px] border-line px-5 pt-3"
+            style={{ paddingBottom: Math.max(insets.bottom, 16) }}
+          >
             <Button title={submitLabel} onPress={onSubmit} loading={submitting} size="lg" />
           </View>
         </View>

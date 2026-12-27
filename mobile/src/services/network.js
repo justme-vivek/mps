@@ -51,7 +51,10 @@ export function startNetworkMonitor() {
 /** Called by the axios interceptors. */
 export function trackRequestStart() {
   const id = ++seq;
-  pending.set(id, setTimeout(() => set({ slow: true }), SLOW_AFTER_MS));
+  pending.set(
+    id,
+    setTimeout(() => set({ slow: true }), SLOW_AFTER_MS)
+  );
   return id;
 }
 

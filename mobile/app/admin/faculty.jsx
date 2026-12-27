@@ -103,7 +103,11 @@ export default function AdminFaculty() {
           <Input placeholder="Full name" value={form.name} onChangeText={(v) => setForm((f) => ({ ...f, name: v }))} />
         </Field>
         <Field label="Designation *">
-          <Input placeholder="e.g. PGT Mathematics" value={form.designation} onChangeText={(v) => setForm((f) => ({ ...f, designation: v }))} />
+          <Input
+            placeholder="e.g. PGT Mathematics"
+            value={form.designation}
+            onChangeText={(v) => setForm((f) => ({ ...f, designation: v }))}
+          />
         </Field>
         <Field label="Bio">
           <Input
@@ -115,9 +119,19 @@ export default function AdminFaculty() {
           />
         </Field>
         <Field label="Display order">
-          <Input placeholder="0" keyboardType="number-pad" value={form.order} onChangeText={(v) => setForm((f) => ({ ...f, order: v }))} />
+          <Input
+            placeholder="0"
+            keyboardType="number-pad"
+            value={form.order}
+            onChangeText={(v) => setForm((f) => ({ ...f, order: v }))}
+          />
         </Field>
-        <ImagePickerField label="Photo" required value={form.media} onChange={(media) => setForm((f) => ({ ...f, media }))} />
+        <ImagePickerField
+          label="Photo"
+          required
+          value={form.media}
+          onChange={(media) => setForm((f) => ({ ...f, media }))}
+        />
       </FormModal>
 
       <ConfirmDialog

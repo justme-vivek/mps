@@ -35,7 +35,12 @@ export default function EventsScreen() {
         {(events) => (
           <>
             {events.map((item, i) => (
-              <EventCard key={item._id} event={item} first={i === 0} onPress={() => router.push(`/events/${item._id}`)} />
+              <EventCard
+                key={item._id}
+                event={item}
+                first={i === 0}
+                onPress={() => router.push(`/events/${item._id}`)}
+              />
             ))}
             <LoadMoreFooter list={list} skeleton={<DiaryRowSkeleton count={2} />} />
           </>

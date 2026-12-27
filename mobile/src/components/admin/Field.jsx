@@ -10,7 +10,9 @@ export function Field({ label, error, hint, children }) {
   return (
     <View className="mb-4">
       {label ? <Text className="mb-1.5 text-[14px] font-bold text-ink-soft">{label}</Text> : null}
-      {React.Children.map(children, (c) => (React.isValidElement(c) && c.type === Input ? React.cloneElement(c, { className: 'mb-0' }) : c))}
+      {React.Children.map(children, (c) =>
+        React.isValidElement(c) && c.type === Input ? React.cloneElement(c, { className: 'mb-0' }) : c
+      )}
       {hint && !error ? <Text className="mt-1 text-[13px] text-ink-muted">{hint}</Text> : null}
       {error ? <Text className="mt-1 text-[13px] text-danger">{error}</Text> : null}
     </View>

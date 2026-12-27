@@ -105,7 +105,11 @@ export default function AdminEvents() {
         submitting={create.isPending || update.isPending}
       >
         <Field label="Title *">
-          <Input placeholder="Event title" value={form.title} onChangeText={(v) => setForm((f) => ({ ...f, title: v }))} />
+          <Input
+            placeholder="Event title"
+            value={form.title}
+            onChangeText={(v) => setForm((f) => ({ ...f, title: v }))}
+          />
         </Field>
         <Field label="Description *">
           <Input
@@ -117,7 +121,13 @@ export default function AdminEvents() {
           />
         </Field>
         <FormRow>
-          <DateTimeField label="Date" required mode="date" value={form.date} onChange={(d) => setForm((f) => ({ ...f, date: d }))} />
+          <DateTimeField
+            label="Date"
+            required
+            mode="date"
+            value={form.date}
+            onChange={(d) => setForm((f) => ({ ...f, date: d }))}
+          />
           <DateTimeField
             label="Time"
             mode="time"
@@ -128,9 +138,17 @@ export default function AdminEvents() {
           />
         </FormRow>
         <Field label="Location">
-          <Input placeholder="School auditorium" value={form.location} onChangeText={(v) => setForm((f) => ({ ...f, location: v }))} />
+          <Input
+            placeholder="School auditorium"
+            value={form.location}
+            onChangeText={(v) => setForm((f) => ({ ...f, location: v }))}
+          />
         </Field>
-        <ImagePickerField label="Banner image (optional)" value={form.media} onChange={(media) => setForm((f) => ({ ...f, media }))} />
+        <ImagePickerField
+          label="Banner image (optional)"
+          value={form.media}
+          onChange={(media) => setForm((f) => ({ ...f, media }))}
+        />
       </FormModal>
 
       <ConfirmDialog

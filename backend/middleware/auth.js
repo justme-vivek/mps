@@ -21,10 +21,7 @@ const protect = async (req, res, next) => {
     }
 
     // A password change/reset invalidates every token issued before it
-    if (
-      user.passwordChangedAt &&
-      decoded.iat * 1000 < user.passwordChangedAt.getTime()
-    ) {
+    if (user.passwordChangedAt && decoded.iat * 1000 < user.passwordChangedAt.getTime()) {
       return res.status(401).json({
         message: 'Your session ended because the password was changed. Please sign in again.',
       });

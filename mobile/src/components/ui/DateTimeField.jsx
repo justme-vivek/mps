@@ -44,7 +44,11 @@ export default function DateTimeField({
   const isTime = mode === 'time';
   const Icon = isTime ? Clock : CalendarDays;
   const empty = placeholder || (isTime ? 'Select time' : 'Select date');
-  const text = value ? (isTime ? formatClock(value) : `${value.getDate()} ${MONTHS[value.getMonth()]} ${value.getFullYear()}`) : empty;
+  const text = value
+    ? isTime
+      ? formatClock(value)
+      : `${value.getDate()} ${MONTHS[value.getMonth()]} ${value.getFullYear()}`
+    : empty;
   const border = error ? 'border-danger' : 'border-line';
   const a11y = `${label || (isTime ? 'Time' : 'Date')}: ${value ? text : 'not set'}. Double tap to change.`;
 
@@ -146,7 +150,11 @@ export default function DateTimeField({
       )}
 
       {Platform.OS === 'web' && clearable && value ? (
-        <Pressable onPress={() => onChange(null)} accessibilityRole="button" className="mt-1 min-h-[44px] justify-center self-start">
+        <Pressable
+          onPress={() => onChange(null)}
+          accessibilityRole="button"
+          className="mt-1 min-h-[44px] justify-center self-start"
+        >
           <Text className="text-[13px] font-bold text-primary-600">Clear {label?.toLowerCase() || 'value'}</Text>
         </Pressable>
       ) : null}
@@ -155,10 +163,16 @@ export default function DateTimeField({
 
       {Platform.OS === 'ios' ? (
         <Modal visible={iosOpen} transparent animationType="slide" onRequestClose={() => setIosOpen(false)}>
-          <Pressable className="flex-1 bg-primary-900/60" onPress={() => setIosOpen(false)} accessibilityLabel="Close picker" />
+          <Pressable
+            className="flex-1 bg-primary-900/60"
+            onPress={() => setIosOpen(false)}
+            accessibilityLabel="Close picker"
+          />
           <View className="bg-surface px-5 pb-8 pt-3">
             <View className="mb-1 flex-row items-center justify-between">
-              <Text className="font-serif text-[20px] text-ink">{label || (isTime ? 'Select time' : 'Select date')}</Text>
+              <Text className="font-serif text-[20px] text-ink">
+                {label || (isTime ? 'Select time' : 'Select date')}
+              </Text>
               <Pressable
                 onPress={() => {
                   onChange(merge(draft));

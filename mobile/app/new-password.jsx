@@ -32,7 +32,11 @@ export default function NewPassword() {
   const toast = useToast();
   const pending = peekPendingAuth(); // { resetToken } set by /otp-verify
 
-  const { control, handleSubmit, formState: { isSubmitting } } = useForm({
+  const {
+    control,
+    handleSubmit,
+    formState: { isSubmitting },
+  } = useForm({
     resolver: zodResolver(schema),
     defaultValues: { password: '', confirm: '' },
   });
@@ -68,51 +72,59 @@ export default function NewPassword() {
 
   return (
     <AuthLayout center maxWidth={480}>
-        <View className="mb-6 items-center">
-          <View className="h-16 w-16 items-center justify-center rounded-full bg-success-50">
-            <CheckCircle2 size={30} color="#0F6B38" />
-          </View>
-          <Text accessibilityRole="header" className="mt-3 font-serif text-[28px] leading-9 text-ink">Set new password</Text>
-          <View className="mt-2">
-            <Badge label="EMAIL VERIFIED" tone="success" />
-          </View>
+      <View className="mb-6 items-center">
+        <View className="h-16 w-16 items-center justify-center rounded-full bg-success-50">
+          <CheckCircle2 size={30} color="#0F6B38" />
         </View>
-
-        <Controller
-          control={control}
-          name="password"
-          render={({ field: { onChange, value }, fieldState: { error } }) => (
-            <Input
-              label="New password"
-              placeholder="At least 8 characters"
-              secure
-              value={value}
-              onChangeText={onChange}
-              error={error?.message}
-            />
-          )}
-        />
-        <Controller
-          control={control}
-          name="confirm"
-          render={({ field: { onChange, value }, fieldState: { error } }) => (
-            <Input
-              label="Retype new password"
-              placeholder="Repeat the new password"
-              secure
-              value={value}
-              onChangeText={onChange}
-              error={error?.message}
-            
-              returnKeyType="go"
-              onSubmitEditing={handleSubmit(onSubmit)}
-            />
-          )}
-        />
-        <Button title="Save Password" size="lg" className="mt-2" loading={isSubmitting} onPress={handleSubmit(onSubmit)} />
-        <Text className="mt-4 text-center text-[12px] text-ink-faint">
-          Saving signs you out everywhere and the old password stops working.
+        <Text accessibilityRole="header" className="mt-3 font-serif text-[28px] leading-9 text-ink">
+          Set new password
         </Text>
+        <View className="mt-2">
+          <Badge label="EMAIL VERIFIED" tone="success" />
+        </View>
+      </View>
+
+      <Controller
+        control={control}
+        name="password"
+        render={({ field: { onChange, value }, fieldState: { error } }) => (
+          <Input
+            label="New password"
+            placeholder="At least 8 characters"
+            secure
+            value={value}
+            onChangeText={onChange}
+            error={error?.message}
+          />
+        )}
+      />
+      <Controller
+        control={control}
+        name="confirm"
+        render={({ field: { onChange, value }, fieldState: { error } }) => (
+          <Input
+            label="Retype new password"
+            placeholder="Repeat the new password"
+            secure
+            value={value}
+            onChangeText={onChange}
+            error={error?.message}
+
+            returnKeyType="go"
+            onSubmitEditing={handleSubmit(onSubmit)}
+          />
+        )}
+      />
+      <Button
+        title="Save Password"
+        size="lg"
+        className="mt-2"
+        loading={isSubmitting}
+        onPress={handleSubmit(onSubmit)}
+      />
+      <Text className="mt-4 text-center text-[12px] text-ink-faint">
+        Saving signs you out everywhere and the old password stops working.
+      </Text>
     </AuthLayout>
   );
 }

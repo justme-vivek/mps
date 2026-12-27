@@ -38,4 +38,3 @@ const validateFile = (req, res, next) => {
 
 module.exports = upload;
 module.exports.validateFile = validateFile;
-

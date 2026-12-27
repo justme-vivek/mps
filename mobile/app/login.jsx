@@ -73,122 +73,126 @@ export default function Login() {
 
   return (
     <AuthLayout center>
-          <View className="mb-8 items-center">
-            <View className="h-20 w-20 items-center justify-center rounded-[24px] bg-primary-700">
-              <Text className="font-serif text-[40px] text-accent">M</Text>
-            </View>
-            <Text accessibilityRole="header" className="mt-4 text-center font-serif text-[28px] leading-9 text-ink">
-              Modern Public School
-            </Text>
-            <Text className="mt-1 text-[15px] text-ink-muted">
-              {mode === 'login' ? 'Sign in to continue' : 'Create your account'}
-            </Text>
-          </View>
+      <View className="mb-8 items-center">
+        <View className="h-20 w-20 items-center justify-center rounded-[24px] bg-primary-700">
+          <Text className="font-serif text-[40px] text-accent">M</Text>
+        </View>
+        <Text accessibilityRole="header" className="mt-4 text-center font-serif text-[28px] leading-9 text-ink">
+          Modern Public School
+        </Text>
+        <Text className="mt-1 text-[15px] text-ink-muted">
+          {mode === 'login' ? 'Sign in to continue' : 'Create your account'}
+        </Text>
+      </View>
 
-          {mode === 'login' ? (
-            <View>
-              <Controller
-                control={loginForm.control}
-                name="email"
-                render={({ field: { onChange, value }, fieldState: { error } }) => (
-                  <Input
-                    label="Email"
-                    placeholder="you@example.com"
-                    keyboardType="email-address"
-                    autoCapitalize="none"
-                    autoCorrect={false}
-                    value={value}
-                    onChangeText={onChange}
-                    error={error?.message}
-                    returnKeyType="next"
-                  />
-                )}
+      {mode === 'login' ? (
+        <View>
+          <Controller
+            control={loginForm.control}
+            name="email"
+            render={({ field: { onChange, value }, fieldState: { error } }) => (
+              <Input
+                label="Email"
+                placeholder="you@example.com"
+                keyboardType="email-address"
+                autoCapitalize="none"
+                autoCorrect={false}
+                value={value}
+                onChangeText={onChange}
+                error={error?.message}
+                returnKeyType="next"
               />
-              <Controller
-                control={loginForm.control}
-                name="password"
-                render={({ field: { onChange, value }, fieldState: { error } }) => (
-                  <Input
-                    label="Password"
-                    placeholder="••••••••"
-                    secure
-                    value={value}
-                    onChangeText={onChange}
-                    error={error?.message}
-                    returnKeyType="go"
-                    onSubmitEditing={loginForm.handleSubmit(onLogin)}
-                  />
-                )}
+            )}
+          />
+          <Controller
+            control={loginForm.control}
+            name="password"
+            render={({ field: { onChange, value }, fieldState: { error } }) => (
+              <Input
+                label="Password"
+                placeholder="••••••••"
+                secure
+                value={value}
+                onChangeText={onChange}
+                error={error?.message}
+                returnKeyType="go"
+                onSubmitEditing={loginForm.handleSubmit(onLogin)}
               />
-              <Pressable onPress={() => router.push('/forgot-password')} accessibilityRole="link" className="mb-3 min-h-[44px] justify-center self-end">
-                <Text className="text-[14px] font-bold text-primary-600">Forgot password?</Text>
-              </Pressable>
-              <Button
-                title="Sign In"
-                size="lg"
-                className="mt-2"
-                loading={loginForm.formState.isSubmitting}
-                onPress={loginForm.handleSubmit(onLogin)}
-              />
-              <View className="mt-5 flex-row justify-center">
-                <Text className="text-sm text-ink-muted">New here? </Text>
-                <Pressable onPress={() => setMode('register')} className="min-h-[44px] justify-center">
-                  <Text className="text-sm font-bold text-primary-600">Create an account</Text>
-                </Pressable>
-              </View>
-            </View>
-          ) : (
-            <View>
-              {[
-                { name: 'name', label: 'Full name', placeholder: 'Your name' },
-                { name: 'email', label: 'Email', placeholder: 'you@example.com', email: true },
-                { name: 'password', label: 'Password', placeholder: 'At least 8 characters', secure: true },
-                { name: 'confirm', label: 'Confirm password', placeholder: 'Repeat your password', secure: true },
-              ].map((f) => (
-                <Controller
-                  key={f.name}
-                  control={registerForm.control}
-                  name={f.name}
-                  render={({ field: { onChange, value }, fieldState: { error } }) => (
-                    <Input
-                      label={f.label}
-                      placeholder={f.placeholder}
-                      secure={f.secure}
-                      keyboardType={f.email ? 'email-address' : 'default'}
-                      autoCapitalize={f.email ? 'none' : 'sentences'}
-                      autoCorrect={false}
-                      value={value}
-                      onChangeText={onChange}
-                      error={error?.message}
-                      returnKeyType="go"
-                      onSubmitEditing={registerForm.handleSubmit(onRegister)}
-                    />
-                  )}
-                />
-              ))}
-              <Button
-                title="Create Account"
-                size="lg"
-                className="mt-2"
-                loading={registerForm.formState.isSubmitting}
-                onPress={registerForm.handleSubmit(onRegister)}
-              />
-              <View className="mt-5 flex-row justify-center">
-                <Text className="text-sm text-ink-muted">Already have an account? </Text>
-                <Pressable onPress={() => setMode('login')} className="min-h-[44px] justify-center">
-                  <Text className="text-sm font-bold text-primary-600">Sign in</Text>
-                </Pressable>
-              </View>
-            </View>
-          )}
-
+            )}
+          />
           <Pressable
-            onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
-            accessibilityRole="button"
-            className="mt-6 min-h-[44px] items-center justify-center"
+            onPress={() => router.push('/forgot-password')}
+            accessibilityRole="link"
+            className="mb-3 min-h-[44px] justify-center self-end"
           >
-            <Text className="text-[15px] font-bold text-ink-muted">Continue browsing as guest</Text>
+            <Text className="text-[14px] font-bold text-primary-600">Forgot password?</Text>
           </Pressable>
+          <Button
+            title="Sign In"
+            size="lg"
+            className="mt-2"
+            loading={loginForm.formState.isSubmitting}
+            onPress={loginForm.handleSubmit(onLogin)}
+          />
+          <View className="mt-5 flex-row justify-center">
+            <Text className="text-sm text-ink-muted">New here? </Text>
+            <Pressable onPress={() => setMode('register')} className="min-h-[44px] justify-center">
+              <Text className="text-sm font-bold text-primary-600">Create an account</Text>
+            </Pressable>
+          </View>
+        </View>
+      ) : (
+        <View>
+          {[
+            { name: 'name', label: 'Full name', placeholder: 'Your name' },
+            { name: 'email', label: 'Email', placeholder: 'you@example.com', email: true },
+            { name: 'password', label: 'Password', placeholder: 'At least 8 characters', secure: true },
+            { name: 'confirm', label: 'Confirm password', placeholder: 'Repeat your password', secure: true },
+          ].map((f) => (
+            <Controller
+              key={f.name}
+              control={registerForm.control}
+              name={f.name}
+              render={({ field: { onChange, value }, fieldState: { error } }) => (
+                <Input
+                  label={f.label}
+                  placeholder={f.placeholder}
+                  secure={f.secure}
+                  keyboardType={f.email ? 'email-address' : 'default'}
+                  autoCapitalize={f.email ? 'none' : 'sentences'}
+                  autoCorrect={false}
+                  value={value}
+                  onChangeText={onChange}
+                  error={error?.message}
+                  returnKeyType="go"
+                  onSubmitEditing={registerForm.handleSubmit(onRegister)}
+                />
+              )}
+            />
+          ))}
+          <Button
+            title="Create Account"
+            size="lg"
+            className="mt-2"
+            loading={registerForm.formState.isSubmitting}
+            onPress={registerForm.handleSubmit(onRegister)}
+          />
+          <View className="mt-5 flex-row justify-center">
+            <Text className="text-sm text-ink-muted">Already have an account? </Text>
+            <Pressable onPress={() => setMode('login')} className="min-h-[44px] justify-center">
+              <Text className="text-sm font-bold text-primary-600">Sign in</Text>
+            </Pressable>
+          </View>
+        </View>
+      )}
+
+      <Pressable
+        onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
+        accessibilityRole="button"
+        className="mt-6 min-h-[44px] items-center justify-center"
+      >
+        <Text className="text-[15px] font-bold text-ink-muted">Continue browsing as guest</Text>
+      </Pressable>
     </AuthLayout>
   );
 }

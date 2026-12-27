@@ -10,8 +10,7 @@ const keys = {
 const fetchFavorites = async () => (await api.get('/favorites')).data;
 const fetchFavoriteIds = async (itemType) =>
   (await api.get('/favorites/ids', { params: itemType ? { itemType } : {} })).data;
-const toggleFavorite = async ({ itemType, itemId }) =>
-  (await api.post('/favorites', { itemType, itemId })).data;
+const toggleFavorite = async ({ itemType, itemId }) => (await api.post('/favorites', { itemType, itemId })).data;
 const removeFavorite = async (id) => (await api.delete(`/favorites/${id}`)).data;
 
 export const favoriteService = { keys, fetchFavorites, fetchFavoriteIds, toggleFavorite, removeFavorite };

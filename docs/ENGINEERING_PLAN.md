@@ -34,6 +34,7 @@ Not adopted (new tools, need your OK first): Sentry, OpenTelemetry, FlashList, M
 ## 2. Phases
 
 ### Phase 1: correctness and safety (do first, small)
+_Status 2026-12-28: items 1, 2 and 4 done; item 3 (`.lean()`, projections, indexes) open. Item 2 uses a default of 50, not 20 (see DECISIONS.md)._
 1. Logout and account switch: `queryClient.clear()` and wipe the persisted cache key, so no private data (favourites, downloads, admin lists) survives. Files: `AuthContext.jsx`, `queryClient.js`.
 2. Make every list endpoint bounded: no `limit` means default 20 (max 50), always send `X-Total-Count`. Update the few callers that rely on the full array. File: `backend/utils/paginate.js`.
 3. Backend reads: `.lean()` on read-only queries, field projections on list endpoints, indexes on the real sort and filter fields (`createdAt`, `status`, `date`, `isPinned`, `type`).

@@ -51,12 +51,7 @@ export default function AdminProfile() {
         </View>
       </Card>
 
-      <Button
-        title="Browse app as user"
-        variant="outline"
-        className="mb-3"
-        onPress={() => router.replace('/')}
-      />
+      <Button title="Browse app as user" variant="outline" className="mb-3" onPress={() => router.replace('/')} />
       <ListRow
         title="Change Password"
         subtitle="Confirm with an email code"

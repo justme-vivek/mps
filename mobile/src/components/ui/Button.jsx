@@ -52,17 +52,12 @@ export default function Button({
       } ${className}`}
     >
       {loading ? (
-        <ActivityIndicator
-          size="small"
-          color={variant === 'primary' || variant === 'danger' ? '#FFFFFF' : '#2A44B8'}
-        />
+        <ActivityIndicator size="small" color={variant === 'primary' || variant === 'danger' ? '#FFFFFF' : '#2A44B8'} />
       ) : (
         <View className="flex-row items-center">
           {icon}
           {title ? (
-            <Text className={`font-bold ${TEXTS[variant]} ${TEXT_SIZES[size]} ${icon ? 'ml-2' : ''}`}>
-              {title}
-            </Text>
+            <Text className={`font-bold ${TEXTS[variant]} ${TEXT_SIZES[size]} ${icon ? 'ml-2' : ''}`}>{title}</Text>
           ) : null}
           {children}
         </View>

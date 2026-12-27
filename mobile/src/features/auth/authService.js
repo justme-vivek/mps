@@ -88,4 +88,3 @@ export async function changePasswordConfirm({ otpId, code, password }) {
   const { data } = await api.post('/auth/change-password/confirm', { otpId, code, password });
   return data;
 }
-

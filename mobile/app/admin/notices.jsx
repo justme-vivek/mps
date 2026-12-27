@@ -116,7 +116,11 @@ export default function AdminNotices() {
         submitting={create.isPending || update.isPending}
       >
         <Field label="Title *">
-          <Input placeholder="Notice title" value={form.title} onChangeText={(v) => setForm((f) => ({ ...f, title: v }))} />
+          <Input
+            placeholder="Notice title"
+            value={form.title}
+            onChangeText={(v) => setForm((f) => ({ ...f, title: v }))}
+          />
         </Field>
         <Field label="Content *">
           <Input
@@ -127,7 +131,12 @@ export default function AdminNotices() {
             onChangeText={(v) => setForm((f) => ({ ...f, content: v }))}
           />
         </Field>
-        <DateTimeField label="Date" mode="date" value={form.date} onChange={(d) => setForm((f) => ({ ...f, date: d }))} />
+        <DateTimeField
+          label="Date"
+          mode="date"
+          value={form.date}
+          onChange={(d) => setForm((f) => ({ ...f, date: d }))}
+        />
         <SwitchRow
           label="Important"
           description="Highlights the notice with a red badge"
@@ -146,7 +155,11 @@ export default function AdminNotices() {
           value={form.published}
           onChange={(v) => setForm((f) => ({ ...f, published: v }))}
         />
-        <PdfPickerField label="PDF attachment (optional)" value={form.pdf} onChange={(pdf) => setForm((f) => ({ ...f, pdf }))} />
+        <PdfPickerField
+          label="PDF attachment (optional)"
+          value={form.pdf}
+          onChange={(pdf) => setForm((f) => ({ ...f, pdf }))}
+        />
       </FormModal>
 
       <ConfirmDialog

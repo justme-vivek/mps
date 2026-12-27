@@ -51,7 +51,13 @@ export function toPickerState(value) {
 export function fromPickerState(date, time) {
   if (!date) return undefined;
   if (time) {
-    return new Date(date.getFullYear(), date.getMonth(), date.getDate(), time.getHours(), time.getMinutes()).toISOString();
+    return new Date(
+      date.getFullYear(),
+      date.getMonth(),
+      date.getDate(),
+      time.getHours(),
+      time.getMinutes()
+    ).toISOString();
   }
   return new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate())).toISOString();
 }

@@ -91,46 +91,54 @@ export default function AdminMedia() {
         columnWrapperStyle={{ gap: 10, marginBottom: 10 }}
         skeleton={<GridSkeleton count={cols * 2} columns={cols} aspect={1.1} />}
         renderItem={({ item }) => (
-            <View className="flex-1 overflow-hidden rounded-2xl border-[1.5px] border-line bg-surface" style={{ maxWidth: `${100 / cols - 1}%` }}>
-              <View className="h-24 bg-surface-alt">
-                {item.type === 'image' ? (
-                  <Image
-                    source={{ uri: ik(item.url, 'w-300,q-70') }}
-                    style={{ width: '100%', height: '100%' }}
-                    contentFit="cover"
-                    transition={150}
-                    accessibilityLabel={item.name}
-                  />
-                ) : (
-                  <View className="h-full items-center justify-center">
-                    <FileText size={28} color={colors.danger} />
-                  </View>
-                )}
-              </View>
-              <View className="px-2 pt-1.5">
-                <Text className="text-[12px] font-bold text-ink-soft" numberOfLines={1}>
-                  {item.name}
-                </Text>
-                <View className="mt-1 flex-row items-center justify-between">
-                  <Badge label={item.type === 'image' ? 'Image' : 'PDF'} tone={item.type === 'image' ? 'primary' : 'danger'} />
-                  <Text className="text-[12px] text-ink-faint">{formatBytes(item.size)}</Text>
+          <View
+            className="flex-1 overflow-hidden rounded-2xl border-[1.5px] border-line bg-surface"
+            style={{ maxWidth: `${100 / cols - 1}%` }}
+          >
+            <View className="h-24 bg-surface-alt">
+              {item.type === 'image' ? (
+                <Image
+                  source={{ uri: ik(item.url, 'w-300,q-70') }}
+                  style={{ width: '100%', height: '100%' }}
+                  contentFit="cover"
+                  transition={150}
+                  accessibilityLabel={item.name}
+                />
+              ) : (
+                <View className="h-full items-center justify-center">
+                  <FileText size={28} color={colors.danger} />
                 </View>
-              </View>
-              <Pressable
-                onPress={() => setDeleting(item)}
-                accessibilityRole="button"
-                accessibilityLabel={`Delete ${item.name}`}
-                className="mt-1 min-h-[44px] flex-row items-center justify-center border-t-[1.5px] border-line"
-              >
-                <Trash2 size={14} color={colors.danger} />
-                <Text className="ml-1 text-[13px] font-bold text-danger">Delete</Text>
-              </Pressable>
+              )}
             </View>
+            <View className="px-2 pt-1.5">
+              <Text className="text-[12px] font-bold text-ink-soft" numberOfLines={1}>
+                {item.name}
+              </Text>
+              <View className="mt-1 flex-row items-center justify-between">
+                <Badge
+                  label={item.type === 'image' ? 'Image' : 'PDF'}
+                  tone={item.type === 'image' ? 'primary' : 'danger'}
+                />
+                <Text className="text-[12px] text-ink-faint">{formatBytes(item.size)}</Text>
+              </View>
+            </View>
+            <Pressable
+              onPress={() => setDeleting(item)}
+              accessibilityRole="button"
+              accessibilityLabel={`Delete ${item.name}`}
+              className="mt-1 min-h-[44px] flex-row items-center justify-center border-t-[1.5px] border-line"
+            >
+              <Trash2 size={14} color={colors.danger} />
+              <Text className="ml-1 text-[13px] font-bold text-danger">Delete</Text>
+            </Pressable>
+          </View>
         )}
-        empty={<EmptyState
-              title="Media library is empty"
-              message="Upload images and PDFs here — every upload is stored in ImageKit."
-            />}
+        empty={
+          <EmptyState
+            title="Media library is empty"
+            message="Upload images and PDFs here — every upload is stored in ImageKit."
+          />
+        }
       />
 
       <ConfirmDialog

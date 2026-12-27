@@ -14,9 +14,7 @@ const upload = require('../middleware/upload');
 router.route('/').get(getDownloads);
 
 // Admin: manage downloads
-router
-  .route('/')
-  .post(protect, adminOnly, upload.single('file'), upload.validateFile, createDownload);
+router.route('/').post(protect, adminOnly, upload.single('file'), upload.validateFile, createDownload);
 
 router
   .route('/:id')

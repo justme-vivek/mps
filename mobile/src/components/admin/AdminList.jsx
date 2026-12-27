@@ -10,7 +10,15 @@ import { colors } from '../../theme/tokens';
  * pull-to-refresh + lazy loading when `list` comes from useInfiniteList.
  * Works with a plain useQuery result too (no `loadMore` → no paging).
  */
-export default function AdminList({ list, renderItem, empty, thumb = false, bottomPad = 120, skeleton: customSkeleton, ...rest }) {
+export default function AdminList({
+  list,
+  renderItem,
+  empty,
+  thumb = false,
+  bottomPad = 120,
+  skeleton: customSkeleton,
+  ...rest
+}) {
   const paged = typeof list.loadMore === 'function';
   const skeleton = customSkeleton || <ListCardSkeleton count={4} thumb={thumb} />;
 
@@ -40,7 +48,9 @@ export default function AdminList({ list, renderItem, empty, thumb = false, bott
           {() => null}
         </DataBoundary>
       }
-      ListFooterComponent={paged ? <LoadMoreFooter list={list} skeleton={<ListCardSkeleton count={2} thumb={thumb} />} /> : null}
+      ListFooterComponent={
+        paged ? <LoadMoreFooter list={list} skeleton={<ListCardSkeleton count={2} thumb={thumb} />} /> : null
+      }
     />
   );
 }

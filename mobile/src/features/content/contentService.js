@@ -4,8 +4,7 @@ import { api } from '../../services/api';
 const keys = { section: (id) => ['content', id] };
 
 const fetchSection = async (sectionId) => (await api.get(`/content/${sectionId}`)).data;
-const updateSection = async ({ sectionId, payload }) =>
-  (await api.put(`/content/${sectionId}`, payload)).data;
+const updateSection = async ({ sectionId, payload }) => (await api.put(`/content/${sectionId}`, payload)).data;
 
 export const contentService = { keys, fetchSection, updateSection };
 

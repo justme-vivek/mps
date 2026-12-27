@@ -54,7 +54,14 @@ api.interceptors.response.use(
 
 /** True when the failure was the network, not the server. */
 export function isNetworkError(error) {
-  return !!error && (error.isOffline || (!error.response && (error.code === 'ERR_NETWORK' || error.code === 'ECONNABORTED' || /network|timeout/i.test(error.message || ''))));
+  return (
+    !!error &&
+    (error.isOffline ||
+      (!error.response &&
+        (error.code === 'ERR_NETWORK' ||
+          error.code === 'ECONNABORTED' ||
+          /network|timeout/i.test(error.message || ''))))
+  );
 }
 
 export function apiErrorMessage(error, fallback = 'Something went wrong. Please try again.') {

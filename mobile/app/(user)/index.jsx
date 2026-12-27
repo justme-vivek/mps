@@ -89,7 +89,9 @@ function SignInNudge({ router }) {
       <View className="flex-row flex-wrap items-center justify-between" style={{ gap: 12 }}>
         <View className="min-w-[200px] flex-1">
           <Text className="text-[16px] font-bold text-primary-700">Unlock full access</Text>
-          <Text className="mt-0.5 text-[14px] text-ink-soft">Sign in to save favourites, download files and share.</Text>
+          <Text className="mt-0.5 text-[14px] text-ink-soft">
+            Sign in to save favourites, download files and share.
+          </Text>
         </View>
         <Button title="Sign in" size="sm" onPress={() => router.push('/login')} />
       </View>
@@ -204,7 +206,13 @@ export default function UserHome() {
 
   const links = (
     <View>
-      <SideLink icon={Download} title="Downloads" text="Forms, circulars and syllabi (PDF)" route="/downloads" router={router} />
+      <SideLink
+        icon={Download}
+        title="Downloads"
+        text="Forms, circulars and syllabi (PDF)"
+        route="/downloads"
+        router={router}
+      />
       <SideLink icon={Images} title="Gallery" text="Moments from school life" route="/gallery" router={router} />
     </View>
   );
@@ -212,7 +220,11 @@ export default function UserHome() {
   if (isWide) {
     return (
       <Screen refresh={refresh} bottomTabBar>
-        {hero ? <HeroCard banner={hero} loading={false} tall /> : banners.isLoading ? <HeroSkeleton height={280} /> : null}
+        {hero ? (
+          <HeroCard banner={hero} loading={false} tall />
+        ) : banners.isLoading ? (
+          <HeroSkeleton height={280} />
+        ) : null}
         <View className="mb-4 flex-row items-center" style={{ gap: 40 }}>
           <View className="flex-1" style={{ gap: 18 }}>
             <View className="self-start rounded-md bg-accent px-3 py-1">
