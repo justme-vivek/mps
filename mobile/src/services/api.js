@@ -23,6 +23,8 @@ export function onUnauthorized(handler) {
 
 api.interceptors.request.use((config) => {
   const token = tokenGetter();
+  // Uploads are large: give them far longer than the 20s used for JSON calls.
+  if (typeof FormData !== 'undefined' && config.data instanceof FormData) config.timeout = 120000;
   if (token) config.headers.Authorization = `Bearer ${token}`;
   // Fail writes fast when we know there is no connection, instead of a 20s hang.
   if (!getNetwork().online && (config.method || 'get').toLowerCase() !== 'get') {
@@ -70,6 +72,10 @@ export function buildUploadPayload(fields = {}, fileField, file) {
   Object.entries(fields).forEach(([key, value]) => {
     if (value !== undefined && value !== null) fd.append(key, String(value));
   });
-  if (file) fd.append(fileField, file);
+  if (file) {
+    // Web needs a real Blob; native accepts the { uri, name, type } object.
+    if (file.blob) fd.append(fileField, file.blob, file.name);
+    else fd.append(fileField, file);
+  }
   return fd;
 }

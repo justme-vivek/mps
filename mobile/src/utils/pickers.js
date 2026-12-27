@@ -1,15 +1,22 @@
 import * as ImagePicker from 'expo-image-picker';
 import * as DocumentPicker from 'expo-document-picker';
+import { Platform } from 'react-native';
+
+// On web a FormData part must be a real Blob/File, not a { uri } object.
+async function toBlob(asset) {
+  if (Platform.OS !== 'web') return undefined;
+  if (asset.file) return asset.file;
+  const res = await fetch(asset.uri);
+  return res.blob();
+}
 
 /**
  * Picks a single image from the device library.
  * Returns an RN upload file { uri, name, type } or null when cancelled.
  */
 export async function pickImage() {
-  const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
-  if (!permission.granted) {
-    throw new Error('Photo library permission is required to pick images.');
-  }
+  // No permission prompt: the system photo picker needs none, and asking for full
+  // library access is refused in Expo Go on Android, which silently broke uploads.
   const result = await ImagePicker.launchImageLibraryAsync({
     mediaTypes: ['images'],
     quality: 0.85,
@@ -25,6 +32,7 @@ export async function pickImage() {
     uri: asset.uri,
     name,
     type: asset.mimeType || 'image/jpeg',
+    blob: await toBlob(asset),
   };
 }
 
@@ -45,5 +53,6 @@ export async function pickPdf() {
     name: asset.name || `document-${Date.now()}.pdf`,
     type: 'application/pdf',
     size: asset.size,
+    blob: await toBlob(asset),
   };
 }
