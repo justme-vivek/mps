@@ -10,7 +10,9 @@
     "web": "expo start --web",
     "doctor": "npx expo-doctor",
     "fix-deps": "npx expo install --fix",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "format:check": "prettier --check src app ../backend --ignore-path ../.prettierignore",
+    "format": "prettier --write src app ../backend --ignore-path ../.prettierignore"
   },
   "dependencies": {
     "@expo-google-fonts/atkinson-hyperlegible": "^0.4.1",
@@ -58,6 +60,7 @@
   },
   "devDependencies": {
     "eslint": "^9.39.5",
-    "eslint-config-expo": "~58.0.0"
+    "eslint-config-expo": "~58.0.0",
+    "prettier": "^3.10.3"
   }
 }

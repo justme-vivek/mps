@@ -3,6 +3,8 @@ const cors = require('cors');
 const helmet = require('helmet');
 const compression = require('compression');
 const rateLimit = require('express-rate-limit');
+const crypto = require('crypto');
+const mongoose = require('mongoose');
 const connectDB = require('./config/db');
 
 // Load env vars (.env first, .env.example as fallback for missing keys)
@@ -14,6 +16,13 @@ connectDB();
 const app = express();
 
 app.set('trust proxy', 1);
+
+// Request ID: echo a caller's x-request-id (trimmed) or make one; used in the header, error body and error log
+app.use((req, res, next) => {
+  req.id = String(req.get('x-request-id') || '').slice(0, 64) || crypto.randomUUID();
+  res.set('X-Request-Id', req.id);
+  next();
+});
 
 // Security headers
 app.use(helmet());
@@ -60,6 +69,13 @@ const apiLimiter = rateLimit({
   message: { message: 'Too many requests. Please slow down.' },
 });
 
+// Liveness (process is up) and readiness (database connected) for the host's health checks
+app.get('/health', (req, res) => res.json({ status: 'ok' }));
+app.get('/ready', (req, res) => {
+  const ready = mongoose.connection.readyState === 1;
+  res.status(ready ? 200 : 503).json({ status: ready ? 'ready' : 'not ready' });
+});
+
 // Basic route for testing
 app.get('/', (req, res) => {
   res.send('MPS API is running...');
@@ -97,12 +113,23 @@ app.use((error, req, res, next) => {
   if (error.code === 'LIMIT_FILE_SIZE') {
     return res.status(413).json({ message: 'File too large. Maximum size is 10MB.' });
   }
-  console.error(error);
-  res.status(500).json({ message: 'Internal server error' });
+  console.error(`[${req.id}]`, error);
+  res.status(500).json({ message: 'Internal server error', requestId: req.id });
 });
 
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
+const server = app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
+server.requestTimeout = 130_000; // above the app's 120 s upload timeout
+
+// Graceful shutdown: stop taking requests, let in-flight ones finish, then close the database
+function shutdown(signal) {
+  console.log(`${signal} received, shutting down`);
+  const force = setTimeout(() => process.exit(1), 10_000);
+  force.unref();
+  server.close(() => mongoose.connection.close().finally(() => process.exit(0)));
+}
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+process.on('SIGINT', () => shutdown('SIGINT'));

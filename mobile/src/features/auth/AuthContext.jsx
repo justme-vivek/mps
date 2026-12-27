@@ -1,5 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { bindAuthToken, onUnauthorized } from '../../services/api';
+import { persister, queryClient } from '../../services/queryClient';
 import {
   clearSession,
   loadSession,
@@ -15,6 +16,16 @@ const AuthContext = createContext(null);
  * The role comes from the server — the app routes admins to the dashboard
  * and normal users (or guests) to the browsing experience.
  */
+/** Drop every cached query (memory + persisted) so one account's data never shows for the next. */
+async function wipeCache() {
+  queryClient.clear();
+  try {
+    await persister.removeClient();
+  } catch {
+    // storage unavailable: memory is already cleared
+  }
+}
+
 export function AuthProvider({ children }) {
   const [status, setStatus] = useState('loading');
   const [user, setUser] = useState(null);
@@ -28,6 +39,7 @@ export function AuthProvider({ children }) {
       setUser(null);
       setStatus('guest');
       await clearSession();
+      await wipeCache();
     });
 
     (async () => {
@@ -55,6 +67,7 @@ export function AuthProvider({ children }) {
 
   /** Adopt a session returned by any auth flow (login, OTP registration…). */
   const adoptSession = useCallback(async (session) => {
+    await wipeCache();
     await saveSession(session);
     tokenRef.current = session.token;
     setUser(session);
@@ -72,6 +85,7 @@ export function AuthProvider({ children }) {
 
   const logout = useCallback(async () => {
     await clearSession();
+    await wipeCache();
     tokenRef.current = null;
     setUser(null);
     setStatus('guest');

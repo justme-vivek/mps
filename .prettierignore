@@ -1,0 +1,7 @@
+node_modules
+dist
+.expo
+shots
+package-lock.json
+e2e/web
+*.md

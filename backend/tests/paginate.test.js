@@ -24,3 +24,14 @@ test('page below 1 is treated as page 1', async () => {
   await findPaged(m, {}, {}, { query: { limit: '10', page: '-4' } }, res());
   assert.equal(m.calls.skip, 0);
 });
+
+test('no limit falls back to 50 and still reports the total', async () => {
+  const calls = {};
+  const q = { sort: () => q, skip: (n) => ((calls.skip = n), q), limit: (n) => ((calls.limit = n), Promise.resolve(['row'])) };
+  const model = { find: () => q, countDocuments: async () => 400 };
+  const headers = {};
+  await findPaged(model, {}, {}, { query: {} }, { set: (k, v) => (headers[k] = v) });
+  assert.equal(calls.limit, 50);
+  assert.equal(calls.skip, 0);
+  assert.equal(headers['X-Total-Count'], '400');
+});
