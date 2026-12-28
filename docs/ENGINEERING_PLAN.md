@@ -47,6 +47,7 @@ Done when: tests in Phase 5 cover each item; no list endpoint can return more th
 3. Parallel Home (already independent queries; verify none are chained), prefetch notice/event detail on row press-in and the next page when 70% scrolled.
 4. Search (when added): 300 ms debounce, cancel previous request, ignore stale responses.
 5. Mutations: disable the submit while pending and send an idempotency key on create endpoints; backend ignores a repeated key for 60 s.
+_Status 2026-12-28: items 1 and 2 done (`mobile/src/features/queryPolicy.js`, abort `signal` passed to Axios in every read). Items 3 to 5 open (prefetch, search, idempotency keys)._
 Done when: switching quickly between lists never shows older data; double-tapping Save creates one record.
 
 ### Phase 3: media

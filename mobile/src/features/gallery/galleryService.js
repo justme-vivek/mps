@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { STALE } from '../queryPolicy';
 import { api, buildUploadPayload } from '../../services/api';
 
 const keys = {
@@ -6,7 +7,7 @@ const keys = {
   list: () => ['gallery', 'list'],
 };
 
-const fetchAll = async () => (await api.get('/gallery')).data;
+const fetchAll = async ({ signal } = {}) => (await api.get('/gallery', { signal })).data;
 const create = async ({ fields, file }) =>
   (await api.post('/gallery', buildUploadPayload(fields, 'imageFile', file))).data;
 const update = async ({ id, fields, file }) =>
@@ -16,5 +17,5 @@ const remove = async (id) => (await api.delete(`/gallery/${id}`)).data;
 export const galleryService = { keys, fetchAll, create, update, remove };
 
 export function useGallery() {
-  return useQuery({ queryKey: keys.list(), queryFn: fetchAll });
+  return useQuery({ queryKey: keys.list(), staleTime: STALE.gallery, queryFn: fetchAll });
 }

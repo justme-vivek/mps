@@ -11,10 +11,11 @@ import { api } from '../services/api';
  *   list.data          → flat array of everything loaded so far
  *   list.loadMore()    → safe to call on every scroll/end-reached event
  */
-export function useInfiniteList({ key, path, params = {}, pageSize = 12, enabled = true }) {
+export function useInfiniteList({ key, path, params = {}, pageSize = 12, enabled = true, staleTime }) {
   const query = useInfiniteQuery({
     queryKey: [...key, 'infinite', params],
     enabled,
+    staleTime, // undefined keeps the client default
     initialPageParam: 1,
     queryFn: async ({ pageParam, signal }) => {
       const res = await api.get(path, { params: { ...params, page: pageParam, limit: pageSize }, signal });
