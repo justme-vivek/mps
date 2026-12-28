@@ -1,4 +1,5 @@
 const Gallery = require('../models/Gallery');
+const { findPaged } = require('../utils/paginate');
 const { uploadToImagekit, deleteFromImagekit } = require('../utils/media');
 
 // @desc    Fetch all gallery photos
@@ -6,7 +7,7 @@ const { uploadToImagekit, deleteFromImagekit } = require('../utils/media');
 // @access  Public
 const getGallery = async (req, res) => {
   try {
-    const photos = await Gallery.find({}).sort({ date: -1, createdAt: -1 });
+    const photos = await findPaged(Gallery, {}, { date: -1, createdAt: -1 }, req, res);
     res.json(photos);
   } catch (error) {
     res.status(500).json({ message: 'Server Error', error: error.message });

@@ -11,4 +11,7 @@ const gallerySchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+// matches the list sort (and status/type filter) used by findPaged
+gallerySchema.index({ date: -1, createdAt: -1 });
+
 module.exports = mongoose.model('Gallery', gallerySchema);

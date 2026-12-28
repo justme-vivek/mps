@@ -19,4 +19,7 @@ const downloadSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+// matches the list sort (and status/type filter) used by findPaged
+downloadSchema.index({ order: 1, createdAt: -1 });
+
 module.exports = mongoose.model('Download', downloadSchema);

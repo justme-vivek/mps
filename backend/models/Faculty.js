@@ -12,4 +12,7 @@ const facultySchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+// matches the list sort (and status/type filter) used by findPaged
+facultySchema.index({ order: 1, createdAt: -1 });
+
 module.exports = mongoose.model('Faculty', facultySchema);

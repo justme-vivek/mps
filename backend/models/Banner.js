@@ -13,4 +13,7 @@ const bannerSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+// matches the list sort (and status/type filter) used by findPaged
+bannerSchema.index({ order: 1, createdAt: -1 });
+
 module.exports = mongoose.model('Banner', bannerSchema);

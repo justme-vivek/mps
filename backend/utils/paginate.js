@@ -16,7 +16,8 @@ async function findPaged(model, filter, sort, req, res) {
       .find(filter)
       .sort(sort)
       .skip((page - 1) * limit)
-      .limit(limit),
+      .limit(limit)
+      .lean(), // read-only list: plain objects, no Mongoose document overhead
     model.countDocuments(filter),
   ]);
   res.set('X-Total-Count', String(total));

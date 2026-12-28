@@ -12,4 +12,7 @@ const eventSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+// matches the list sort (and status/type filter) used by findPaged
+eventSchema.index({ date: -1 });
+
 module.exports = mongoose.model('Event', eventSchema);

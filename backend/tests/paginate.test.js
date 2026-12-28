@@ -5,7 +5,12 @@ const { findPaged } = require('../utils/paginate');
 // Minimal stand-in for a Mongoose model: records skip/limit, returns the chain.
 const fakeModel = () => {
   const calls = {};
-  const chain = { sort: () => chain, skip: (n) => ((calls.skip = n), chain), limit: (n) => ((calls.limit = n), chain) };
+  const chain = {
+    sort: () => chain,
+    skip: (n) => ((calls.skip = n), chain),
+    limit: (n) => ((calls.limit = n), chain),
+    lean: () => chain,
+  };
   return { calls, find: () => chain, countDocuments: async () => 120 };
 };
 const res = () => ({
@@ -35,7 +40,8 @@ test('no limit falls back to 50 and still reports the total', async () => {
   const q = {
     sort: () => q,
     skip: (n) => ((calls.skip = n), q),
-    limit: (n) => ((calls.limit = n), Promise.resolve(['row'])),
+    limit: (n) => ((calls.limit = n), q),
+    lean: () => Promise.resolve(['row']),
   };
   const model = { find: () => q, countDocuments: async () => 400 };
   const headers = {};

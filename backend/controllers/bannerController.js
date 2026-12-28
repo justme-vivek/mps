@@ -1,4 +1,5 @@
 const Banner = require('../models/Banner');
+const { findPaged } = require('../utils/paginate');
 const { uploadToImagekit, deleteFromImagekit } = require('../utils/media');
 
 // @desc    Fetch all banners
@@ -6,7 +7,7 @@ const { uploadToImagekit, deleteFromImagekit } = require('../utils/media');
 // @access  Public
 const getBanners = async (req, res) => {
   try {
-    const banners = await Banner.find({}).sort({ order: 1, createdAt: -1 });
+    const banners = await findPaged(Banner, {}, { order: 1, createdAt: -1 }, req, res);
     res.json(banners);
   } catch (error) {
     res.status(500).json({ message: 'Server Error', error: error.message });

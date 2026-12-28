@@ -14,4 +14,7 @@ const noticeSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+// matches the list sort (and status/type filter) used by findPaged
+noticeSchema.index({ status: 1, isPinned: -1, date: -1 });
+
 module.exports = mongoose.model('Notice', noticeSchema);

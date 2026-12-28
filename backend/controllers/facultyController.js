@@ -1,4 +1,5 @@
 const Faculty = require('../models/Faculty');
+const { findPaged } = require('../utils/paginate');
 const { uploadToImagekit, deleteFromImagekit } = require('../utils/media');
 
 // @desc    Fetch all faculty
@@ -6,7 +7,7 @@ const { uploadToImagekit, deleteFromImagekit } = require('../utils/media');
 // @access  Public
 const getFaculty = async (req, res) => {
   try {
-    const faculty = await Faculty.find({}).sort({ order: 1, createdAt: -1 });
+    const faculty = await findPaged(Faculty, {}, { order: 1, createdAt: -1 }, req, res);
     res.json(faculty);
   } catch (error) {
     res.status(500).json({ message: 'Server Error', error: error.message });
