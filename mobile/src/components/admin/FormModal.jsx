@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { X } from 'lucide-react-native';
@@ -24,6 +24,15 @@ export default function FormModal({
 }) {
   const { isMedium, height } = useBreakpoint();
   const insets = useSafeAreaInsets();
+  // A second press within 800 ms is a double tap: the button only disables after React re-renders.
+  // shortcut: time-based, so a validation failure can be retried after 800 ms; upgrade to server idempotency keys if needed.
+  const lastPress = useRef(0);
+  const press = () => {
+    const now = Date.now();
+    if (submitting || now - lastPress.current < 800) return;
+    lastPress.current = now;
+    onSubmit?.();
+  };
   const maxHeight = isMedium ? Math.max(320, height - 48) : Math.round(height * 0.92);
 
   return (
@@ -73,7 +82,7 @@ export default function FormModal({
             className="border-t-[1.5px] border-line px-5 pt-3"
             style={{ paddingBottom: Math.max(insets.bottom, 16) }}
           >
-            <Button title={submitLabel} onPress={onSubmit} loading={submitting} size="lg" />
+            <Button title={submitLabel} onPress={press} loading={submitting} size="lg" />
           </View>
         </View>
       </KeyboardAvoidingView>
