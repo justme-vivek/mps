@@ -64,6 +64,7 @@ Done when: switching quickly between lists never shows older data; double-tappin
 4. Same Diary look; no visual redesign.
 
 ### Phase 5: tests and CI (no new framework)
+_Status 2026-12-30: items 2 and 3 done earlier; item 1 partly done: 19 database-free tests (upload validation, pagination, route guards on every write route). Auth/OTP/health tests need a test MongoDB and are open. Item 4 (Jest) not approved._
 1. `backend/tests/`: Node's built-in test runner (`node --test`) against a test MongoDB: auth, role guards on every write route, pagination limits, upload validation, OTP single use, health.
 2. `e2e/web/`: move my Playwright suites (guest, admin, responsive, forms, offline, accessibility) and the mock API into the repo, with a README.
 3. `.github/workflows/ci.yml`: install, backend tests, `expo export` for web and Android, Playwright run. Triggers on pushes to `fix/web-test-findings` and on pull requests, never deploys.
