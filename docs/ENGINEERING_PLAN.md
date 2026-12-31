@@ -59,6 +59,7 @@ _Status 2026-12-31: items 1 and 3 verified (every image goes through `ik()` thum
 5. Upload progress bar in `ImagePickerField` and the Media library (Axios `onUploadProgress`).
 
 ### Phase 4: UI system and resilience polish
+_Status 2026-12-31: all four items done or verified. Skeleton audit found nothing missing (faculty is admin-only and already has one; profile reads the signed-in user from memory). Reduced motion done (`useReducedMotion`, test `e2e/web/t9_reducedmotion.js`). The "Back online" banner and refetch on reconnect already existed._
 1. Audit before adding: add only the missing skeletons (avatar/profile for faculty and account).
 2. Respect reduced motion: shimmer becomes a static tone.
 3. Confirm "recovering" state: on reconnect, refetch stale active queries and show a short "Back online" toast.

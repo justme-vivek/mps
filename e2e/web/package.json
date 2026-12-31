@@ -12,7 +12,8 @@
     "resilience": "node t5_resilience.js",
     "forms": "node t6_forms.js",
     "upload": "node t7_upload.js",
-    "doubletap": "node t8_doubletap.js"
+    "doubletap": "node t8_doubletap.js",
+    "reducedmotion": "node t9_reducedmotion.js"
   },
   "dependencies": {
     "axe-core": "^4.14.1",

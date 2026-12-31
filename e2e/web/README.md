@@ -7,7 +7,7 @@ cd mobile && npx expo export --platform web --output-dir dist     # build once (
 cd ../e2e/web && npm install && npx playwright install chromium
 npm run mock &        # mock API :5000  (admin@mps.test / user@mps.test, password Passw0rd!)
 npm run serve &       # static server :5056 serving ../../mobile/dist
-npm run guest && npm run admin && npm run forms && npm run upload && npm run doubletap && npm run resilience
+npm run guest && npm run admin && npm run forms && npm run upload && npm run doubletap && npm run reducedmotion && npm run resilience
 npm run responsive    # 11 screen sizes, slow (about 10 minutes)
 npm run a11y          # axe + performance report
 ```

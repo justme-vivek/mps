@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, Platform, View } from 'react-native';
 import { useIsFetching } from '@tanstack/react-query';
 import { useUploadProgress } from '../../services/uploadProgress';
+import useReducedMotion from '../../hooks/useReducedMotion';
 
 /**
  * Thin indeterminate bar at the very top while anything is fetching. It only
@@ -12,6 +13,7 @@ export default function TopProgress() {
   const [visible, setVisible] = useState(false);
   const [width, setWidth] = useState(0);
   const run = useRef(new Animated.Value(0)).current;
+  const reduced = useReducedMotion();
 
   useEffect(() => {
     const t = setTimeout(() => setVisible(fetching), fetching ? 350 : 150);
@@ -19,7 +21,7 @@ export default function TopProgress() {
   }, [fetching]);
 
   useEffect(() => {
-    if (!visible) return undefined;
+    if (!visible || reduced) return undefined;
     const loop = Animated.loop(
       Animated.timing(run, {
         toValue: 1,
@@ -30,12 +32,12 @@ export default function TopProgress() {
     );
     loop.start();
     return () => loop.stop();
-  }, [visible, run]);
+  }, [visible, run, reduced]);
 
   const upload = useUploadProgress();
   if (!visible && upload === null) return null;
   // A real upload shows true progress; other loading stays indeterminate.
-  const bar = upload === null ? width * 0.35 : width * upload;
+  const bar = upload === null ? (reduced ? width : width * 0.35) : width * upload;
   return (
     <View
       pointerEvents="none"
@@ -52,7 +54,7 @@ export default function TopProgress() {
           backgroundColor: '#2A44B8',
           borderRadius: 2,
           transform:
-            upload === null
+            upload === null && !reduced
               ? [{ translateX: run.interpolate({ inputRange: [0, 1], outputRange: [-bar, width] }) }]
               : [],
         }}

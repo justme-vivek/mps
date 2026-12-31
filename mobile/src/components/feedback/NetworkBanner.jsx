@@ -4,6 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CheckCircle2, Hourglass, WifiOff } from 'lucide-react-native';
 import Text from '../ui/Text';
 import { useNetwork } from '../../services/network';
+import useReducedMotion from '../../hooks/useReducedMotion';
 
 const LOOKS = {
   offline: {
@@ -35,6 +36,7 @@ export default function NetworkBanner() {
   const lastMode = useRef('offline');
   const wasOffline = useRef(false);
   const slide = useRef(new Animated.Value(0)).current;
+  const reduced = useReducedMotion();
 
   useEffect(() => {
     let timer;
@@ -56,13 +58,15 @@ export default function NetworkBanner() {
       lastMode.current = mode;
       setMounted(true);
     }
-    Animated.timing(slide, { toValue: mode ? 1 : 0, duration: 220, useNativeDriver: Platform.OS !== 'web' }).start(
-      ({ finished }) => {
-        // Unmount once hidden so the text is not left in the DOM / read by screen readers.
-        if (finished && !mode) setMounted(false);
-      }
-    );
-  }, [mode, slide]);
+    Animated.timing(slide, {
+      toValue: mode ? 1 : 0,
+      duration: reduced ? 0 : 220,
+      useNativeDriver: Platform.OS !== 'web',
+    }).start(({ finished }) => {
+      // Unmount once hidden so the text is not left in the DOM / read by screen readers.
+      if (finished && !mode) setMounted(false);
+    });
+  }, [mode, slide, reduced]);
 
   if (!mounted) return null;
   const look = LOOKS[mode || lastMode.current];

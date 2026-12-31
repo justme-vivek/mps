@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, Platform, View } from 'react-native';
 import { cssInterop } from 'nativewind';
+import useReducedMotion from '../../hooks/useReducedMotion';
 
 // Animated components are not NativeWind-aware by default; register once so
 // `className` works on native and web alike.
@@ -14,8 +15,10 @@ cssInterop(AnimatedView, { className: 'style' });
 export default function Skeleton({ className = '', style }) {
   const [width, setWidth] = useState(0);
   const sweep = useRef(new Animated.Value(0)).current;
+  const reduced = useReducedMotion();
 
   useEffect(() => {
+    if (reduced) return undefined; // static tone instead of a sweep
     const loop = Animated.loop(
       Animated.timing(sweep, {
         toValue: 1,
@@ -26,7 +29,7 @@ export default function Skeleton({ className = '', style }) {
     );
     loop.start();
     return () => loop.stop();
-  }, [sweep]);
+  }, [sweep, reduced]);
 
   const bar = Math.max(width * 0.6, 80);
   const translateX = sweep.interpolate({ inputRange: [0, 1], outputRange: [-bar, width + bar] });
@@ -39,7 +42,7 @@ export default function Skeleton({ className = '', style }) {
       className={`overflow-hidden rounded-xl bg-surface-sunken ${className}`}
       style={style}
     >
-      {width > 0 ? (
+      {width > 0 && !reduced ? (
         <AnimatedView
           pointerEvents="none"
           style={{
