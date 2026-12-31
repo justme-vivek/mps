@@ -54,4 +54,4 @@ git push origin fix/web-test-findings
 No other branches, no PR to `main` unless the owner asks.
 
 ## Deploy (not set up yet)
-Nothing is deployed. Before a first release: rotate all pasted credentials, set production env vars on the host, `NODE_ENV=production` with real SMTP, restrict `CORS_ORIGINS`, Atlas network allow-list and backups, build the app with EAS (new tool, needs owner approval), run the gate table in `AGENTS.md`, then smoke test login, a notice with an image, an event with date and time, and a PDF download.
+Nothing is deployed. Before a first release: rotate all pasted credentials, set production env vars on the host, `NODE_ENV=production` with real SMTP (without both, password-reset codes are returned in API responses), `CORS_ORIGINS` set to the real web origin (in production an empty list now refuses browsers), health checks on `/health` and `/ready`, Atlas network allow-list and backups, build the app with EAS (new tool, needs owner approval), run the gate table in `AGENTS.md`, then smoke test login, a notice with an image, an event with date and time, and a PDF download.

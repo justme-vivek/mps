@@ -73,6 +73,7 @@ _Status 2026-12-30: items 2 and 3 done earlier; item 1 partly done: 19 database-
 4. Mobile unit tests (Jest) only if you approve the dev dependency.
 
 ### Phase 6: security review
+_Status 2026-12-31 (code review, no live database): fixed OTP atomic consume/attempt limit, mass assignment in settings and content, CORS closed by default in production, rate limit on media/downloads/favorites, error messages without internals. Checked and fine: file validation on all 13 upload routes, auth bodies validated with zod, no tokens in logs. Open: dev-OTP default (see DECISIONS.md), Atlas backup note, credential rotation (owner)._
 OTP atomic consumption (verify and test), mass-assignment on every controller (allow-listed fields), file-type checks on all routes that take files, CORS and rate-limit settings per environment, log hygiene (no tokens or OTPs in logs), secrets only in `.env`, backup and restore note for Atlas.
 
 ### Phase 7: measurement

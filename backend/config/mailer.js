@@ -41,7 +41,10 @@ if (smtpConfigured()) {
       )
     );
 } else if (isDev()) {
-  console.log('[mailer] SMTP not configured — dev OTP mode (codes in console + API responses)');
+  console.warn(
+    '[mailer] SMTP not configured — DEV OTP MODE: codes are printed here AND returned in API responses. ' +
+      'Never run like this on a public server: set NODE_ENV=production and the SMTP_* variables.'
+  );
 }
 
 const SUBJECTS = {

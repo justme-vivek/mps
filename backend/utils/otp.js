@@ -70,33 +70,46 @@ const createAndSendOtp = async (email, purpose) => {
 /**
  * Verifies a code and consumes the OTP on success.
  * Throws { status, message } on any failure.
+ *
+ * Every step that guards a limit is one atomic database update, so parallel requests cannot beat it:
+ * 1. reserve an attempt (only while unconsumed, unexpired and under MAX_ATTEMPTS), so at most
+ *    MAX_ATTEMPTS codes are ever compared per OTP, however many requests arrive at once;
+ * 2. on a match, consume it only if nobody else has (exactly one parallel request wins).
  */
 const verifyOtp = async ({ otpId, purpose, email = null, code }) => {
-  const otp = await Otp.findById(otpId);
+  const now = new Date();
+  const otp = await Otp.findOneAndUpdate(
+    {
+      _id: otpId,
+      purpose,
+      ...(email && { email }),
+      consumedAt: null,
+      expiresAt: { $gt: now },
+      attempts: { $lt: MAX_ATTEMPTS },
+    },
+    { $inc: { attempts: 1 } },
+    { new: true }
+  );
 
-  if (!otp || otp.purpose !== purpose || (email && otp.email !== email)) {
-    fail('This code request is no longer valid. Please request a new one.');
-  }
-  if (otp.consumedAt) {
-    fail('This code was already used. Please request a new one.');
-  }
-  if (otp.expiresAt < new Date()) {
-    fail('This code has expired. Please request a new one.');
-  }
-  if (otp.attempts >= MAX_ATTEMPTS) {
+  if (!otp) {
+    // Nothing reserved: work out which message applies (read-only, so no limit depends on it).
+    const existing = await Otp.findById(otpId);
+    if (!existing || existing.purpose !== purpose || (email && existing.email !== email)) {
+      fail('This code request is no longer valid. Please request a new one.');
+    }
+    if (existing.consumedAt) fail('This code was already used. Please request a new one.');
+    if (existing.expiresAt < now) fail('This code has expired. Please request a new one.');
     fail('Too many incorrect attempts. Please request a new code.');
   }
 
   if (!safeEqual(hashCode(code), otp.otpHash)) {
-    otp.attempts += 1;
-    await otp.save();
     const left = MAX_ATTEMPTS - otp.attempts;
     if (left <= 0) fail('Too many incorrect attempts. Please request a new code.');
     fail(`Incorrect code. ${left} attempt${left === 1 ? '' : 's'} left.`);
   }
 
-  otp.consumedAt = new Date();
-  await otp.save();
+  const consumed = await Otp.updateOne({ _id: otp._id, consumedAt: null }, { $set: { consumedAt: new Date() } });
+  if (consumed.modifiedCount !== 1) fail('This code was already used. Please request a new one.');
   return otp;
 };
 

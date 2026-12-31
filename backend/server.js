@@ -43,9 +43,9 @@ app.use(
   cors({
     exposedHeaders: ['X-Total-Count'],
     origin(origin, callback) {
-      if (!origin || allowedOrigins.length === 0 || allowedOrigins.includes(origin)) {
-        return callback(null, true);
-      }
+      if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+      // Local development: with no list configured, any browser origin may call the API.
+      if (allowedOrigins.length === 0 && process.env.NODE_ENV !== 'production') return callback(null, true);
       return callback(new Error('NOT_ALLOWED_BY_CORS'));
     },
   })
@@ -83,9 +83,9 @@ app.get('/', (req, res) => {
 
 // Define Routes
 app.use('/api/auth', authLimiter, require('./routes/authRoutes'));
-app.use('/api/media', require('./routes/mediaRoutes'));
-app.use('/api/downloads', require('./routes/downloadRoutes'));
-app.use('/api/favorites', require('./routes/favoriteRoutes'));
+app.use('/api/media', apiLimiter, require('./routes/mediaRoutes'));
+app.use('/api/downloads', apiLimiter, require('./routes/downloadRoutes'));
+app.use('/api/favorites', apiLimiter, require('./routes/favoriteRoutes'));
 app.use('/api/events', apiLimiter, require('./routes/eventRoutes'));
 app.use('/api/notices', apiLimiter, require('./routes/noticeRoutes'));
 app.use('/api/faculty', apiLimiter, require('./routes/facultyRoutes'));
