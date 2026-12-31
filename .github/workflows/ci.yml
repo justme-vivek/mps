@@ -8,6 +8,10 @@ on:
 jobs:
   checks:
     runs-on: ubuntu-latest
+    services:
+      mongo:
+        image: mongo:7
+        ports: ['27017:27017']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -26,8 +30,10 @@ jobs:
           npm ci
           find . -name '*.js' -not -path './node_modules/*' -print0 | xargs -0 -n1 node --check
 
-      - name: Backend unit tests
+      - name: Backend tests (unit and MongoDB)
         working-directory: backend
+        env:
+          MONGO_TEST_URI: mongodb://localhost:27017/mps_test
         run: npm test
 
       - name: Backend dependency audit (non-blocking)
