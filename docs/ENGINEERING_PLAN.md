@@ -51,6 +51,7 @@ _Status 2026-12-28: items 1 and 2 done (`mobile/src/features/queryPolicy.js`, ab
 Done when: switching quickly between lists never shows older data; double-tapping Save creates one record.
 
 ### Phase 3: media
+_Update 2026-12-31: item 4 done. Downloads store `fileSize` (shown on the card), the download button/card shows live progress ("42% of 1.2 MB") on phones, and on the web the PDF opens in a new tab (the app-cache download API does not exist in browsers; this was silently failing before)._
 _Status 2026-12-31: items 1 and 3 verified (every image goes through `ik()` thumbnails and `expo-image`; every delete/replace path removes the ImageKit file), `f-auto` added to `ik()`, item 5 done in the global top bar (`services/uploadProgress.js`). Item 2 mostly present (`recyclingKey`, fixed sizes); `cachePolicy` left at the expo-image default `disk`. Item 4 (PDF size and progress) open._
 1. Every list/card image uses an ImageKit thumbnail (`w-400,q-70,f-auto`), detail uses `w-1000`, full size only in the viewer.
 2. `expo-image`: `cachePolicy="memory-disk"`, placeholder colour, fixed aspect ratios (no layout shift), `recyclingKey` in lists.
@@ -66,7 +67,7 @@ _Status 2026-12-31: all four items done or verified. Skeleton audit found nothin
 4. Same Diary look; no visual redesign.
 
 ### Phase 5: tests and CI (no new framework)
-_Status 2026-12-30: items 2 and 3 done earlier; item 1 partly done: 19 database-free tests (upload validation, pagination, route guards on every write route). Auth/OTP/health tests need a test MongoDB and are open. Item 4 (Jest) not approved._
+_Status 2026-12-31: items 1 to 3 done. 34 backend tests: database-free ones plus MongoDB integration tests (`backend/tests/db.test.js`: health, login, roles, paging, settings, OTP concurrency) that run in CI against a MongoDB service container and skip locally unless `MONGO_TEST_URI` points at a local server. Item 4 (Jest for the mobile app) not approved._
 1. `backend/tests/`: Node's built-in test runner (`node --test`) against a test MongoDB: auth, role guards on every write route, pagination limits, upload validation, OTP single use, health.
 2. `e2e/web/`: move my Playwright suites (guest, admin, responsive, forms, offline, accessibility) and the mock API into the repo, with a README.
 3. `.github/workflows/ci.yml`: install, backend tests, `expo export` for web and Android, Playwright run. Triggers on pushes to `fix/web-test-findings` and on pull requests, never deploys.

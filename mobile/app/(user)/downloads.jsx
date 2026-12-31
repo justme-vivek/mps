@@ -12,7 +12,7 @@ import { colors } from '../../src/theme/tokens';
 
 export default function DownloadsScreen() {
   const list = useDownloadsInfinite();
-  const { run, busyId } = usePdfDownload();
+  const { run, busyId, status } = usePdfDownload();
 
   return (
     <Screen
@@ -39,6 +39,7 @@ export default function DownloadsScreen() {
                 key={item._id}
                 download={item}
                 downloading={busyId === item._id}
+                status={status}
                 onDownload={() => run({ _id: item._id, title: item.title, fileUrl: item.fileUrl })}
               />
             ))}

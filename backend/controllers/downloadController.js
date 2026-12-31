@@ -35,6 +35,7 @@ const createDownload = async (req, res) => {
       order: order || 0,
       fileUrl: uploaded.url,
       fileId: uploaded.fileId,
+      fileSize: uploaded.size || 0,
       type: 'pdf',
     });
 
@@ -66,6 +67,7 @@ const updateDownload = async (req, res) => {
       await deleteFromImagekit(download.fileId);
       download.fileUrl = uploaded.url;
       download.fileId = uploaded.fileId;
+      download.fileSize = uploaded.size || 0;
     }
 
     await download.save();

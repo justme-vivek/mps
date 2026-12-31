@@ -8,7 +8,7 @@ import { formatBytes } from '../../utils/format';
 import { colors } from '../../theme/tokens';
 
 /** User-facing downloadable PDF card. Download is a signed-in feature. */
-export default function DownloadCard({ download, onDownload, downloading = false }) {
+export default function DownloadCard({ download, onDownload, downloading = false, status = '' }) {
   return (
     <Card className="mb-3">
       <View className="flex-row items-center">
@@ -25,6 +25,11 @@ export default function DownloadCard({ download, onDownload, downloading = false
               {download.downloadCount} downloads
               {download.fileSize ? ` · ${formatBytes(download.fileSize)}` : ''}
             </Text>
+            {downloading && status ? (
+              <Text className="text-[13px] font-bold text-primary" accessibilityLiveRegion="polite">
+                Downloading {status}
+              </Text>
+            ) : null}
           </View>
         </View>
         <Pressable

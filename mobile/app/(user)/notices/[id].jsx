@@ -32,7 +32,7 @@ export default function NoticeDetail() {
   const router = useRouter();
   const { id } = useLocalSearchParams();
   const { data: notice, isLoading } = useNotice(id);
-  const { run: downloadRun, busyId } = usePdfDownload();
+  const { run: downloadRun, busyId, status: downloadStatus } = usePdfDownload();
 
   if (isLoading) {
     return (
@@ -93,7 +93,7 @@ export default function NoticeDetail() {
           </View>
           <View className="mt-3">
             <Button
-              title="Download PDF"
+              title={busyId === notice._id && downloadStatus ? `Downloading ${downloadStatus}` : 'Download PDF'}
               loading={busyId === notice._id}
               onPress={() => downloadRun({ _id: notice._id, title: notice.title, fileUrl: notice.pdfUrl })}
             />

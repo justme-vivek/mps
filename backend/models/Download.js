@@ -12,6 +12,7 @@ const downloadSchema = new mongoose.Schema(
     category: { type: String, default: 'General', trim: true },
     fileUrl: { type: String, required: true }, // ImageKit PDF URL
     fileId: { type: String }, // ImageKit fileId for deletion
+    fileSize: { type: Number, default: 0 }, // bytes, as reported by ImageKit at upload
     type: { type: String, enum: ['pdf'], default: 'pdf' },
     downloadCount: { type: Number, default: 0 },
     order: { type: Number, default: 0 },
