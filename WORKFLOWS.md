@@ -41,7 +41,7 @@ Browser regression suites (guest, admin, responsive 360x640..1920x1080, forms, a
 - Login fails: confirm the email (`ADMIN_EMAIL`), reseed with `SEED_RESET_PASSWORD`, check the server console for the request.
 - Upload fails: test the endpoint directly (login, then multipart `POST /api/media` with a PNG); a 201 means the backend and ImageKit are fine.
 - Web CORS error: add the page origin to `CORS_ORIGINS`.
-- OTP without SMTP in development: the code is in the server console and the `devOtp` response field.
+- OTP needs SMTP even in development (Gmail App Password in `backend/.env`). Codes are never logged or returned by the API; without SMTP the sign-up, reset and password-change endpoints return an error.
 
 ## Git
 ```bash

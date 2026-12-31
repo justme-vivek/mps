@@ -67,10 +67,8 @@ All configuration lives in `backend/.env`. Required keys:
 | `MAIL_FROM` | `"MPS School <you@gmail.com>"` |
 | `CORS_ORIGINS` | Comma-separated browser origins; native app needs none |
 
-> **Dev mode:** with no SMTP configured and `NODE_ENV` ≠ `production`, OTP
-> codes are logged to the server console and returned in API responses as
-> `devOtp` so the flows are testable without an email provider. In production
-> without SMTP, OTP endpoints fail loudly instead.
+> **OTP codes are only ever sent by email.** Without SMTP the OTP endpoints return an error; nothing is logged or
+> returned in API responses. Set `SMTP_*` (a Gmail App Password works) even for local development.
 
 ## Roles & auth model
 

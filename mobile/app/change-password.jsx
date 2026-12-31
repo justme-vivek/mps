@@ -51,7 +51,6 @@ export default function ChangePassword() {
     try {
       const data = await changePasswordInitiate();
       setPendingAuth({ password: values.password });
-      if (__DEV__ && data.devOtp) toast.show(`Dev OTP: ${data.devOtp}`, 'info', 8000);
       router.push({
         pathname: '/otp-verify',
         params: { purpose: 'change', email: user.email, otpId: data.otpId },

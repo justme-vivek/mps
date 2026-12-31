@@ -52,7 +52,6 @@ const parseOr400 = (schema, body, res) => {
 
 const otpSentResponse = (res, result, message) => {
   const payload = { otpId: result.otpId, message };
-  if (result.devOtp) payload.devOtp = result.devOtp; // dev mode only
   res.status(202).json(payload);
 };
 
@@ -166,7 +165,6 @@ const forgotPasswordInitiate = async (req, res) => {
   try {
     const result = await createAndSendOtp(email, 'reset');
     const payload = { message: genericMessage, otpId: result.otpId };
-    if (result.devOtp) payload.devOtp = result.devOtp;
     res.status(200).json(payload);
   } catch (error) {
     otpError(res, error);

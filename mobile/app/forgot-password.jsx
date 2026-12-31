@@ -34,7 +34,6 @@ export default function ForgotPassword() {
     try {
       const email = values.email.trim();
       const data = await forgotPasswordInitiate(email);
-      if (__DEV__ && data.devOtp) toast.show(`Dev OTP: ${data.devOtp}`, 'info', 8000);
       toast.show(data.message, 'info', 4000);
       if (data.otpId) {
         router.push({

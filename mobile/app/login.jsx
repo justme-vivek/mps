@@ -57,7 +57,6 @@ export default function Login() {
     try {
       const data = await registerInitiate(values.email.trim());
       setPendingAuth({ name: values.name.trim(), password: values.password });
-      if (__DEV__ && data.devOtp) toast.show(`Dev OTP: ${data.devOtp}`, 'info', 8000);
       router.push({
         pathname: '/otp-verify',
         params: {

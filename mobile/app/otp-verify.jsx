@@ -102,7 +102,6 @@ export default function OtpVerify() {
       setOtpId(result.otpId);
       setResendIn(60);
       toast.show('A new code has been sent.', 'success');
-      if (__DEV__ && result.devOtp) toast.show(`Dev OTP: ${result.devOtp}`, 'info', 8000);
     } catch (error) {
       toast.show(apiErrorMessage(error, 'Could not resend the code'), 'error');
     } finally {

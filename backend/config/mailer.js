@@ -5,14 +5,10 @@ const nodemailer = require('nodemailer');
  * Works with any provider — Gmail App Password (recommended, free):
  *   SMTP_HOST=smtp.gmail.com, SMTP_PORT=465, SMTP_SECURE=true
  *
- * Dev fallback: when SMTP is not configured and NODE_ENV !== 'production',
- * the code is logged to the server console and returned as `devOtp` in API
- * responses so the whole flow is testable without an email provider.
- * In production without SMTP the API fails loudly instead of leaking codes.
+ * Codes only ever leave the server by email. Without SMTP the API refuses to send
+ * (nothing is logged or returned), so a missing configuration can never leak a code.
  */
 const smtpConfigured = () => !!(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
-
-const isDev = () => process.env.NODE_ENV !== 'production';
 
 let transporter = null;
 if (smtpConfigured()) {
@@ -40,10 +36,9 @@ if (smtpConfigured()) {
           `Check SMTP_USER / SMTP_PASS (use a Gmail App Password, not your account password). (${error.message})`
       )
     );
-} else if (isDev()) {
+} else {
   console.warn(
-    '[mailer] SMTP not configured — DEV OTP MODE: codes are printed here AND returned in API responses. ' +
-      'Never run like this on a public server: set NODE_ENV=production and the SMTP_* variables.'
+    '[mailer] SMTP is not configured: sign-up, password reset and password change cannot send codes until SMTP_HOST, SMTP_USER and SMTP_PASS are set.'
   );
 }
 
@@ -72,15 +67,11 @@ const buildHtml = (code, purpose) => {
 };
 
 /**
- * Sends the OTP email. Returns { devOtp } ONLY in dev mode without SMTP.
+ * Sends the OTP email. The code is never returned or logged.
  * Throws { status, message } errors the API layer can pass through.
  */
 async function sendOtpEmail(email, code, purpose) {
   if (!transporter) {
-    if (isDev()) {
-      console.log(`[dev-otp] ${purpose} code for ${email}: ${code}`);
-      return { devOtp: code };
-    }
     const err = new Error('Email service is not configured. Please set SMTP_HOST, SMTP_USER and SMTP_PASS.');
     err.status = 500;
     throw err;

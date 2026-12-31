@@ -29,7 +29,7 @@ const fail = (message, status = 400) => {
  * Creates an OTP record and emails the code.
  * Enforces: 60s resend cooldown, 5 sends/hour per email+purpose,
  * and one active code at a time (previous unconsumed codes are invalidated).
- * Returns { otpId, devOtp? } — devOtp only in dev mode without SMTP.
+ * Returns { otpId }. The code is only ever sent by email.
  */
 const createAndSendOtp = async (email, purpose) => {
   const now = new Date();
@@ -54,7 +54,7 @@ const createAndSendOtp = async (email, purpose) => {
   await Otp.updateMany({ email, purpose, consumedAt: null }, { $set: { consumedAt: now } });
 
   const code = generateCode();
-  const { devOtp } = await sendOtpEmail(email, code, purpose);
+  await sendOtpEmail(email, code, purpose);
 
   const otp = await Otp.create({
     email,
@@ -64,7 +64,7 @@ const createAndSendOtp = async (email, purpose) => {
     lastSentAt: now,
   });
 
-  return { otpId: otp._id.toString(), devOtp };
+  return { otpId: otp._id.toString() };
 };
 
 /**
