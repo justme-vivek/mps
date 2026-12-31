@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, Platform, View } from 'react-native';
 import { useIsFetching } from '@tanstack/react-query';
+import { useUploadProgress } from '../../services/uploadProgress';
 
 /**
  * Thin indeterminate bar at the very top while anything is fetching. It only
@@ -31,11 +32,16 @@ export default function TopProgress() {
     return () => loop.stop();
   }, [visible, run]);
 
-  if (!visible) return null;
-  const bar = width * 0.35;
+  const upload = useUploadProgress();
+  if (!visible && upload === null) return null;
+  // A real upload shows true progress; other loading stays indeterminate.
+  const bar = upload === null ? width * 0.35 : width * upload;
   return (
     <View
       pointerEvents="none"
+      accessibilityRole="progressbar"
+      accessibilityLabel="Uploading"
+      accessibilityValue={upload === null ? undefined : { min: 0, max: 100, now: Math.round(upload * 100) }}
       onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
       style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 3, zIndex: 90, overflow: 'hidden' }}
     >
@@ -45,7 +51,10 @@ export default function TopProgress() {
           height: 3,
           backgroundColor: '#2A44B8',
           borderRadius: 2,
-          transform: [{ translateX: run.interpolate({ inputRange: [0, 1], outputRange: [-bar, width] }) }],
+          transform:
+            upload === null
+              ? [{ translateX: run.interpolate({ inputRange: [0, 1], outputRange: [-bar, width] }) }]
+              : [],
         }}
       />
     </View>

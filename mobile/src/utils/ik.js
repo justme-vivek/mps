@@ -7,7 +7,8 @@ export function ik(url, transformation) {
   try {
     const u = new URL(url);
     if (!u.hostname.endsWith('ik.imagekit.io')) return url;
-    u.searchParams.set('tr', transformation);
+    // f-auto lets ImageKit serve WebP/AVIF where the device supports it
+    u.searchParams.set('tr', /(^|,)f-/.test(transformation) ? transformation : `${transformation},f-auto`);
     return u.toString();
   } catch {
     return url;

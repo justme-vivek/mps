@@ -1,6 +1,7 @@
 import axios from 'axios';
 import { env } from '../config/env';
 import { getNetwork, trackRequestEnd, trackRequestStart } from './network';
+import { setUploadProgress } from './uploadProgress';
 
 export const api = axios.create({
   baseURL: env.apiUrl,
@@ -24,22 +25,28 @@ export function onUnauthorized(handler) {
 api.interceptors.request.use((config) => {
   const token = tokenGetter();
   // Uploads are large: give them far longer than the 20s used for JSON calls.
-  if (typeof FormData !== 'undefined' && config.data instanceof FormData) config.timeout = 120000;
+  const isUpload = typeof FormData !== 'undefined' && config.data instanceof FormData;
+  if (isUpload) {
+    config.timeout = 120000;
+    config.onUploadProgress = (e) => e.total && setUploadProgress(Math.min(1, e.loaded / e.total));
+  }
   if (token) config.headers.Authorization = `Bearer ${token}`;
   // Fail writes fast when we know there is no connection, instead of a 20s hang.
   if (!getNetwork().online && (config.method || 'get').toLowerCase() !== 'get') {
     return Promise.reject(Object.assign(new Error('You are offline. Reconnect and try again.'), { isOffline: true }));
   }
-  config.metadata = { trackId: trackRequestStart() };
+  config.metadata = { trackId: trackRequestStart(), isUpload };
   return config;
 });
 
 api.interceptors.response.use(
   (response) => {
     trackRequestEnd(response.config?.metadata?.trackId, false, true);
+    if (response.config?.metadata?.isUpload) setUploadProgress(null);
     return response;
   },
   (error) => {
+    if (error.config?.metadata?.isUpload) setUploadProgress(null);
     // No response at all = network failure / timeout (not an HTTP error).
     trackRequestEnd(error.config?.metadata?.trackId, !error.response && error.code !== 'ERR_CANCELED');
     const status = error.response?.status;

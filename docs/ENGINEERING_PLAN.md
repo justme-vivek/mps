@@ -51,6 +51,7 @@ _Status 2026-12-28: items 1 and 2 done (`mobile/src/features/queryPolicy.js`, ab
 Done when: switching quickly between lists never shows older data; double-tapping Save creates one record.
 
 ### Phase 3: media
+_Status 2026-12-31: items 1 and 3 verified (every image goes through `ik()` thumbnails and `expo-image`; every delete/replace path removes the ImageKit file), `f-auto` added to `ik()`, item 5 done in the global top bar (`services/uploadProgress.js`). Item 2 mostly present (`recyclingKey`, fixed sizes); `cachePolicy` left at the expo-image default `disk`. Item 4 (PDF size and progress) open._
 1. Every list/card image uses an ImageKit thumbnail (`w-400,q-70,f-auto`), detail uses `w-1000`, full size only in the viewer.
 2. `expo-image`: `cachePolicy="memory-disk"`, placeholder colour, fixed aspect ratios (no layout shift), `recyclingKey` in lists.
 3. Deleting a notice/event/gallery item or media asset removes its ImageKit file (check each controller; media controller already does).

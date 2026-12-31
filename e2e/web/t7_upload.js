@@ -6,5 +6,5 @@ let req=null;pg.on('request',r=>{if(r.method()==='POST'&&/\/media$/.test(r.url()
 const [fc]=await Promise.all([pg.waitForEvent('filechooser',{timeout:8000}).catch(()=>null),pg.getByRole('button',{name:/Upload image/i}).first().click()]);
 console.log('filechooser opened:',!!fc);if(fc)await fc.setFiles('./shots/probe.png');
 await pg.waitForTimeout(2000);
-if(req){const h=req.headers();const d=req.postDataBuffer();console.log('content-type:',h['content-type']);console.log('has filename part:',d&&d.includes(Buffer.from('filename="probe.png"')),'png bytes in body:',d&&d.includes(png.subarray(0,8)));}else console.log('NO upload request sent');
-console.log('errors:',pg.errors);await b.close();})();
+if(req){console.log('content-type:',req.headers()['content-type']);const c=await (await fetch('http://localhost:5000/__last')).json();console.log('captured body:',JSON.stringify(c),c&&c.named&&c.png&&!c.objstr?'OK':'BAD');}else console.log('NO upload request sent');
+console.log('progress bar cleared after upload:',(await pg.locator('[role=progressbar][aria-label=Uploading]').count())===0);console.log('errors:',pg.errors);await b.close();})();
