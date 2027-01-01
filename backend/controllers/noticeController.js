@@ -1,6 +1,7 @@
 const Notice = require('../models/Notice');
 const { findPaged } = require('../utils/paginate');
 const { uploadToImagekit, deleteFromImagekit } = require('../utils/media');
+const sendError = require('../utils/sendError');
 
 // @desc    Fetch all notices
 // @route   GET /api/notices
@@ -16,7 +17,7 @@ const getNotices = async (req, res) => {
     );
     res.json(notices);
   } catch (error) {
-    res.status(500).json({ message: 'Server Error', error: error.message });
+    sendError(req, res, 500, 'Server Error', error);
   }
 };
 
@@ -29,7 +30,7 @@ const getNoticeById = async (req, res) => {
     if (!notice) return res.status(404).json({ message: 'Notice not found' });
     res.json(notice);
   } catch (error) {
-    res.status(500).json({ message: 'Server Error', error: error.message });
+    sendError(req, res, 500, 'Server Error', error);
   }
 };
 
@@ -68,7 +69,7 @@ const createNotice = async (req, res) => {
 
     res.status(201).json(notice);
   } catch (error) {
-    res.status(400).json({ message: 'Invalid notice data', error: error.message });
+    sendError(req, res, 400, 'Invalid notice data', error);
   }
 };
 
@@ -105,7 +106,7 @@ const updateNotice = async (req, res) => {
     await notice.save();
     res.json(notice);
   } catch (error) {
-    res.status(400).json({ message: 'Invalid notice data', error: error.message });
+    sendError(req, res, 400, 'Invalid notice data', error);
   }
 };
 
@@ -122,7 +123,7 @@ const deleteNotice = async (req, res) => {
 
     res.json({ message: 'Notice removed' });
   } catch (error) {
-    res.status(500).json({ message: 'Server Error', error: error.message });
+    sendError(req, res, 500, 'Server Error', error);
   }
 };
 

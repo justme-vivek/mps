@@ -157,3 +157,18 @@ test('OTP against real MongoDB: parallel guesses cannot exceed 5 compares; one c
   const two = await Promise.all([run(b._id, '123456'), run(b._id, '123456'), run(b._id, '123456')]);
   assert.equal(two.filter((r) => r === 'ok').length, 1);
 });
+
+test('errors: no internals in responses, a request id is returned, a bad id is a 400', { skip }, async () => {
+  const token = (await login('admin@test.dev', 'AdminPass123')).body.token;
+  const bad = await fetch(`${API}/api/notices`, json(token, { content: 'no title' }));
+  assert.equal(bad.status, 400);
+  const body = await bad.json();
+  assert.equal(body.error, undefined, 'raw error field must not be sent');
+  assert.ok(body.requestId);
+  assert.ok(bad.headers.get('x-request-id'));
+
+  const malformed = await fetch(`${API}/api/notices/not-an-id`);
+  assert.equal(malformed.status, 400);
+  const text = await malformed.text();
+  assert.ok(!/Cast to|ObjectId|mongoose/i.test(text), text);
+});

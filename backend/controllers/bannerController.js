@@ -1,6 +1,7 @@
 const Banner = require('../models/Banner');
 const { findPaged } = require('../utils/paginate');
 const { uploadToImagekit, deleteFromImagekit } = require('../utils/media');
+const sendError = require('../utils/sendError');
 
 // @desc    Fetch all banners
 // @route   GET /api/banners
@@ -10,7 +11,7 @@ const getBanners = async (req, res) => {
     const banners = await findPaged(Banner, {}, { order: 1, createdAt: -1 }, req, res);
     res.json(banners);
   } catch (error) {
-    res.status(500).json({ message: 'Server Error', error: error.message });
+    sendError(req, res, 500, 'Server Error', error);
   }
 };
 
@@ -23,7 +24,7 @@ const getBannerById = async (req, res) => {
     if (!banner) return res.status(404).json({ message: 'Banner not found' });
     res.json(banner);
   } catch (error) {
-    res.status(500).json({ message: 'Server Error', error: error.message });
+    sendError(req, res, 500, 'Server Error', error);
   }
 };
 
@@ -57,7 +58,7 @@ const createBanner = async (req, res) => {
 
     res.status(201).json(banner);
   } catch (error) {
-    res.status(400).json({ message: 'Invalid banner data', error: error.message });
+    sendError(req, res, 400, 'Invalid banner data', error);
   }
 };
 
@@ -90,7 +91,7 @@ const updateBanner = async (req, res) => {
     await banner.save();
     res.json(banner);
   } catch (error) {
-    res.status(400).json({ message: 'Invalid banner data', error: error.message });
+    sendError(req, res, 400, 'Invalid banner data', error);
   }
 };
 
@@ -107,7 +108,7 @@ const deleteBanner = async (req, res) => {
 
     res.json({ message: 'Banner removed' });
   } catch (error) {
-    res.status(500).json({ message: 'Server Error', error: error.message });
+    sendError(req, res, 500, 'Server Error', error);
   }
 };
 

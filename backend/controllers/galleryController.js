@@ -1,6 +1,7 @@
 const Gallery = require('../models/Gallery');
 const { findPaged } = require('../utils/paginate');
 const { uploadToImagekit, deleteFromImagekit } = require('../utils/media');
+const sendError = require('../utils/sendError');
 
 // @desc    Fetch all gallery photos
 // @route   GET /api/gallery
@@ -10,7 +11,7 @@ const getGallery = async (req, res) => {
     const photos = await findPaged(Gallery, {}, { date: -1, createdAt: -1 }, req, res);
     res.json(photos);
   } catch (error) {
-    res.status(500).json({ message: 'Server Error', error: error.message });
+    sendError(req, res, 500, 'Server Error', error);
   }
 };
 
@@ -23,7 +24,7 @@ const getGalleryById = async (req, res) => {
     if (!photo) return res.status(404).json({ message: 'Gallery item not found' });
     res.json(photo);
   } catch (error) {
-    res.status(500).json({ message: 'Server Error', error: error.message });
+    sendError(req, res, 500, 'Server Error', error);
   }
 };
 
@@ -55,7 +56,7 @@ const createGallery = async (req, res) => {
 
     res.status(201).json(photo);
   } catch (error) {
-    res.status(400).json({ message: 'Invalid gallery data', error: error.message });
+    sendError(req, res, 400, 'Invalid gallery data', error);
   }
 };
 
@@ -86,7 +87,7 @@ const updateGallery = async (req, res) => {
     await photo.save();
     res.json(photo);
   } catch (error) {
-    res.status(400).json({ message: 'Invalid gallery data', error: error.message });
+    sendError(req, res, 400, 'Invalid gallery data', error);
   }
 };
 
@@ -103,7 +104,7 @@ const deleteGallery = async (req, res) => {
 
     res.json({ message: 'Gallery item removed' });
   } catch (error) {
-    res.status(500).json({ message: 'Server Error', error: error.message });
+    sendError(req, res, 500, 'Server Error', error);
   }
 };
 

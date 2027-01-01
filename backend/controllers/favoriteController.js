@@ -3,6 +3,7 @@ const Favorite = require('../models/Favorite');
 const Notice = require('../models/Notice');
 const Event = require('../models/Event');
 const Gallery = require('../models/Gallery');
+const sendError = require('../utils/sendError');
 
 const ITEM_MODELS = {
   notice: Notice,
@@ -34,7 +35,7 @@ const getFavorites = async (req, res) => {
     // Drop favourites whose underlying item no longer exists
     res.json(enriched.filter((f) => f.item));
   } catch (error) {
-    res.status(500).json({ message: 'Server Error', error: error.message });
+    sendError(req, res, 500, 'Server Error', error);
   }
 };
 
@@ -50,7 +51,7 @@ const getFavoriteIds = async (req, res) => {
     const favorites = await Favorite.find(filter).select('itemId');
     res.json({ ids: favorites.map((f) => f.itemId.toString()) });
   } catch (error) {
-    res.status(500).json({ message: 'Server Error', error: error.message });
+    sendError(req, res, 500, 'Server Error', error);
   }
 };
 
@@ -86,7 +87,7 @@ const toggleFavorite = async (req, res) => {
     await Favorite.create({ user: req.user._id, itemType, itemId });
     res.status(201).json({ favorited: true });
   } catch (error) {
-    res.status(400).json({ message: error.message });
+    sendError(req, res, 400, 'Could not update favourites', error);
   }
 };
 
@@ -100,7 +101,7 @@ const deleteFavorite = async (req, res) => {
     await favorite.deleteOne();
     res.json({ message: 'Favourite removed' });
   } catch (error) {
-    res.status(500).json({ message: 'Server Error', error: error.message });
+    sendError(req, res, 500, 'Server Error', error);
   }
 };
 

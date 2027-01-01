@@ -1,6 +1,7 @@
 const Event = require('../models/Event');
 const { findPaged } = require('../utils/paginate');
 const { uploadToImagekit, deleteFromImagekit } = require('../utils/media');
+const sendError = require('../utils/sendError');
 
 // @desc    Fetch all events
 // @route   GET /api/events
@@ -10,7 +11,7 @@ const getEvents = async (req, res) => {
     const events = await findPaged(Event, {}, { date: -1, _id: -1 }, req, res);
     res.json(events);
   } catch (error) {
-    res.status(500).json({ message: 'Server Error', error: error.message });
+    sendError(req, res, 500, 'Server Error', error);
   }
 };
 
@@ -23,7 +24,7 @@ const getEventById = async (req, res) => {
     if (!event) return res.status(404).json({ message: 'Event not found' });
     res.json(event);
   } catch (error) {
-    res.status(500).json({ message: 'Server Error', error: error.message });
+    sendError(req, res, 500, 'Server Error', error);
   }
 };
 
@@ -49,7 +50,7 @@ const createEvent = async (req, res) => {
     const event = await Event.create({ title, description, date, location: location || '', bannerUrl, bannerFileId });
     res.status(201).json(event);
   } catch (error) {
-    res.status(400).json({ message: 'Invalid event data', error: error.message });
+    sendError(req, res, 400, 'Invalid event data', error);
   }
 };
 
@@ -81,7 +82,7 @@ const updateEvent = async (req, res) => {
     await event.save();
     res.json(event);
   } catch (error) {
-    res.status(400).json({ message: 'Invalid event data', error: error.message });
+    sendError(req, res, 400, 'Invalid event data', error);
   }
 };
 
@@ -98,7 +99,7 @@ const deleteEvent = async (req, res) => {
 
     res.json({ message: 'Event removed' });
   } catch (error) {
-    res.status(500).json({ message: 'Server Error', error: error.message });
+    sendError(req, res, 500, 'Server Error', error);
   }
 };
 

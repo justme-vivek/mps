@@ -1,6 +1,7 @@
 const MediaAsset = require('../models/MediaAsset');
 const { findPaged } = require('../utils/paginate');
 const { uploadToImagekit, deleteFromImagekit } = require('../utils/media');
+const sendError = require('../utils/sendError');
 
 // @desc    Upload an image or PDF to the media library (ImageKit)
 // @route   POST /api/media
@@ -25,7 +26,7 @@ const uploadMedia = async (req, res) => {
 
     res.status(201).json(asset);
   } catch (error) {
-    res.status(500).json({ message: 'Upload failed', error: error.message });
+    sendError(req, res, 500, 'Upload failed', error);
   }
 };
 
@@ -41,7 +42,7 @@ const getMedia = async (req, res) => {
     const assets = await findPaged(MediaAsset, filter, { createdAt: -1, _id: -1 }, req, res);
     res.json(assets);
   } catch (error) {
-    res.status(500).json({ message: 'Failed to load media', error: error.message });
+    sendError(req, res, 500, 'Failed to load media', error);
   }
 };
 
@@ -60,7 +61,7 @@ const deleteMedia = async (req, res) => {
 
     res.json({ message: 'Media asset deleted' });
   } catch (error) {
-    res.status(500).json({ message: 'Failed to delete media', error: error.message });
+    sendError(req, res, 500, 'Failed to delete media', error);
   }
 };
 

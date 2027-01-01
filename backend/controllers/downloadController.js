@@ -1,6 +1,7 @@
 const Download = require('../models/Download');
 const { findPaged } = require('../utils/paginate');
 const { uploadToImagekit, deleteFromImagekit } = require('../utils/media');
+const sendError = require('../utils/sendError');
 
 // @desc    List downloadable PDFs
 // @route   GET /api/downloads
@@ -10,7 +11,7 @@ const getDownloads = async (req, res) => {
     const downloads = await findPaged(Download, {}, { order: 1, createdAt: -1, _id: -1 }, req, res);
     res.json(downloads);
   } catch (error) {
-    res.status(500).json({ message: 'Server Error', error: error.message });
+    sendError(req, res, 500, 'Server Error', error);
   }
 };
 
@@ -41,7 +42,7 @@ const createDownload = async (req, res) => {
 
     res.status(201).json(download);
   } catch (error) {
-    res.status(400).json({ message: 'Invalid download data', error: error.message });
+    sendError(req, res, 400, 'Invalid download data', error);
   }
 };
 
@@ -73,7 +74,7 @@ const updateDownload = async (req, res) => {
     await download.save();
     res.json(download);
   } catch (error) {
-    res.status(400).json({ message: 'Invalid download data', error: error.message });
+    sendError(req, res, 400, 'Invalid download data', error);
   }
 };
 
@@ -90,7 +91,7 @@ const deleteDownload = async (req, res) => {
 
     res.json({ message: 'Download removed' });
   } catch (error) {
-    res.status(500).json({ message: 'Server Error', error: error.message });
+    sendError(req, res, 500, 'Server Error', error);
   }
 };
 
@@ -103,7 +104,7 @@ const incrementDownloadCount = async (req, res) => {
     if (!download) return res.status(404).json({ message: 'Download not found' });
     res.json({ downloadCount: download.downloadCount });
   } catch (error) {
-    res.status(500).json({ message: 'Server Error', error: error.message });
+    sendError(req, res, 500, 'Server Error', error);
   }
 };
 

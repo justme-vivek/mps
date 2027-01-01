@@ -1,6 +1,7 @@
 const Faculty = require('../models/Faculty');
 const { findPaged } = require('../utils/paginate');
 const { uploadToImagekit, deleteFromImagekit } = require('../utils/media');
+const sendError = require('../utils/sendError');
 
 // @desc    Fetch all faculty
 // @route   GET /api/faculty
@@ -10,7 +11,7 @@ const getFaculty = async (req, res) => {
     const faculty = await findPaged(Faculty, {}, { order: 1, createdAt: -1 }, req, res);
     res.json(faculty);
   } catch (error) {
-    res.status(500).json({ message: 'Server Error', error: error.message });
+    sendError(req, res, 500, 'Server Error', error);
   }
 };
 
@@ -23,7 +24,7 @@ const getFacultyById = async (req, res) => {
     if (!member) return res.status(404).json({ message: 'Faculty member not found' });
     res.json(member);
   } catch (error) {
-    res.status(500).json({ message: 'Server Error', error: error.message });
+    sendError(req, res, 500, 'Server Error', error);
   }
 };
 
@@ -50,7 +51,7 @@ const createFaculty = async (req, res) => {
     const member = await Faculty.create({ name, designation, bio: bio || '', photoUrl, fileId, order: order || 0 });
     res.status(201).json(member);
   } catch (error) {
-    res.status(400).json({ message: 'Invalid faculty data', error: error.message });
+    sendError(req, res, 400, 'Invalid faculty data', error);
   }
 };
 
@@ -82,7 +83,7 @@ const updateFaculty = async (req, res) => {
     await member.save();
     res.json(member);
   } catch (error) {
-    res.status(400).json({ message: 'Invalid faculty data', error: error.message });
+    sendError(req, res, 400, 'Invalid faculty data', error);
   }
 };
 
@@ -99,7 +100,7 @@ const deleteFaculty = async (req, res) => {
 
     res.json({ message: 'Faculty removed' });
   } catch (error) {
-    res.status(500).json({ message: 'Server Error', error: error.message });
+    sendError(req, res, 500, 'Server Error', error);
   }
 };
 

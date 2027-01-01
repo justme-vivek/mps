@@ -3,6 +3,7 @@ const { z } = require('zod');
 const User = require('../models/User');
 const Otp = require('../models/Otp');
 const { createAndSendOtp, verifyOtp, fail } = require('../utils/otp');
+const sendError = require('../utils/sendError');
 
 const generateToken = (user) =>
   jwt.sign({ id: user._id, role: user.role }, process.env.JWT_SECRET, {
@@ -55,8 +56,10 @@ const otpSentResponse = (res, result, message) => {
   res.status(202).json(payload);
 };
 
-const otpError = (res, error) => {
-  res.status(error.status || 500).json({ message: error.message || 'Something went wrong. Please try again.' });
+const otpError = (req, res, error) => {
+  // Errors with a status are ours (validation, wrong code); anything else is unexpected and stays private.
+  if (error.status) return res.status(error.status).json({ message: error.message });
+  return sendError(req, res, 500, 'Something went wrong. Please try again.', error);
 };
 
 /**
@@ -114,7 +117,7 @@ const registerInitiate = async (req, res) => {
     const result = await createAndSendOtp(email, 'register');
     otpSentResponse(res, result, 'A 6-digit code has been sent to your email. It is valid for 10 minutes.');
   } catch (error) {
-    otpError(res, error);
+    otpError(req, res, error);
   }
 };
 
@@ -140,7 +143,7 @@ const registerVerify = async (req, res) => {
     const user = await User.create({ name: data.name.trim(), email, password: data.password, role: 'user' });
     res.status(201).json(buildAuthResponse(user));
   } catch (error) {
-    otpError(res, error);
+    otpError(req, res, error);
   }
 };
 
@@ -167,7 +170,7 @@ const forgotPasswordInitiate = async (req, res) => {
     const payload = { message: genericMessage, otpId: result.otpId };
     res.status(200).json(payload);
   } catch (error) {
-    otpError(res, error);
+    otpError(req, res, error);
   }
 };
 
@@ -195,7 +198,7 @@ const forgotPasswordVerify = async (req, res) => {
 
     res.json({ resetToken, message: 'Code verified. Set your new password now.' });
   } catch (error) {
-    otpError(res, error);
+    otpError(req, res, error);
   }
 };
 
@@ -240,7 +243,7 @@ const resetPassword = async (req, res) => {
 
     res.json({ message: 'Password updated. Please sign in with your new password.' });
   } catch (error) {
-    otpError(res, error);
+    otpError(req, res, error);
   }
 };
 
@@ -254,7 +257,7 @@ const changePasswordInitiate = async (req, res) => {
     const result = await createAndSendOtp(req.user.email, 'password-change');
     otpSentResponse(res, result, 'A 6-digit code has been sent to your email to confirm the change.');
   } catch (error) {
-    otpError(res, error);
+    otpError(req, res, error);
   }
 };
 
@@ -281,7 +284,7 @@ const changePasswordConfirm = async (req, res) => {
 
     res.json({ message: 'Password changed. Please sign in with your new password.' });
   } catch (error) {
-    otpError(res, error);
+    otpError(req, res, error);
   }
 };
 
