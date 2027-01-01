@@ -10,14 +10,14 @@ import AdminAddFab from '../../src/components/admin/AdminAddFab';
 import FormModal from '../../src/components/admin/FormModal';
 import { Field } from '../../src/components/admin/Field';
 import ImagePickerField from '../../src/components/admin/ImagePickerField';
-import { useFaculty, facultyService } from '../../src/features/faculty/facultyService';
+import { useFacultyInfinite, facultyService } from '../../src/features/faculty/facultyService';
 import { useEntityMutations } from '../../src/hooks/useEntityMutations';
 import { useToast } from '../../src/components/ui/Toast';
 
 const EMPTY = { name: '', designation: '', bio: '', order: '0', media: { url: null, file: null } };
 
 export default function AdminFaculty() {
-  const list = useFaculty();
+  const list = useFacultyInfinite();
   const faculty = list.data || [];
   const { create, update, remove } = useEntityMutations({
     service: facultyService,

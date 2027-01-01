@@ -10,7 +10,7 @@ import AdminAddFab from '../../src/components/admin/AdminAddFab';
 import FormModal from '../../src/components/admin/FormModal';
 import { Field } from '../../src/components/admin/Field';
 import ImagePickerField from '../../src/components/admin/ImagePickerField';
-import { useGallery, galleryService } from '../../src/features/gallery/galleryService';
+import { useGalleryInfinite, galleryService } from '../../src/features/gallery/galleryService';
 import { useEntityMutations } from '../../src/hooks/useEntityMutations';
 import { useToast } from '../../src/components/ui/Toast';
 import DateTimeField from '../../src/components/ui/DateTimeField';
@@ -19,7 +19,7 @@ import { formatDate, fromPickerState, toPickerState, today } from '../../src/uti
 const EMPTY = { title: '', category: 'General', date: today(), media: { url: null, file: null } };
 
 export default function AdminGallery() {
-  const list = useGallery();
+  const list = useGalleryInfinite();
   const photos = list.data || [];
   const { create, update, remove } = useEntityMutations({
     service: galleryService,

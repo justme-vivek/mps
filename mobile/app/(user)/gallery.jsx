@@ -12,7 +12,8 @@ import EmptyState from '../../src/components/ui/EmptyState';
 import DataBoundary from '../../src/components/feedback/DataBoundary';
 import PhotoCard from '../../src/components/common/PhotoCard';
 import ContentActions from '../../src/components/common/ContentActions';
-import { useGallery } from '../../src/features/gallery/galleryService';
+import LoadMoreFooter from '../../src/components/feedback/LoadMoreFooter';
+import { useGalleryInfinite } from '../../src/features/gallery/galleryService';
 import { useBreakpoint } from '../../src/hooks/useBreakpoint';
 import { colors, layout } from '../../src/theme/tokens';
 import { ik } from '../../src/utils/ik';
@@ -22,7 +23,7 @@ const GAP = 12;
 export default function GalleryScreen() {
   const insets = useSafeAreaInsets();
   const { width, columns, gutter } = useBreakpoint();
-  const gallery = useGallery();
+  const gallery = useGalleryInfinite();
   const { data: photos = [], refetch, isRefetching } = gallery;
   const [category, setCategory] = useState('All');
   const [viewer, setViewer] = useState(null);
@@ -40,7 +41,11 @@ export default function GalleryScreen() {
   const size = Math.floor((content - GAP * (columns - 1)) / columns);
 
   return (
-    <Screen bottomTabBar refresh={{ refreshing: isRefetching, onRefresh: refetch }}>
+    <Screen
+      bottomTabBar
+      onEndReached={gallery.loadMore}
+      refresh={{ refreshing: isRefetching && !gallery.isFetchingNextPage, onRefresh: refetch }}
+    >
       <PageTitle title="Gallery" subtitle="Moments from school life" />
 
       <View className="mb-4 flex-row flex-wrap" style={{ gap: 8, display: categories.length > 2 ? 'flex' : 'none' }}>
@@ -66,11 +71,17 @@ export default function GalleryScreen() {
       >
         {() =>
           filtered.length ? (
-            <View className="flex-row flex-wrap" style={{ gap: GAP }}>
-              {filtered.map((item) => (
-                <PhotoCard key={item._id} photo={item} size={size} onPress={() => setViewer(item)} />
-              ))}
-            </View>
+            <>
+              <View className="flex-row flex-wrap" style={{ gap: GAP }}>
+                {filtered.map((item) => (
+                  <PhotoCard key={item._id} photo={item} size={size} onPress={() => setViewer(item)} />
+                ))}
+              </View>
+              <LoadMoreFooter
+                list={gallery}
+                skeleton={<Skeleton style={{ width: size, height: size, borderRadius: 18 }} />}
+              />
+            </>
           ) : (
             <EmptyState title="Nothing in this category" message="Try another category." />
           )

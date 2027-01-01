@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useInfiniteList } from '../../hooks/useInfiniteList';
 import { STALE } from '../queryPolicy';
 import { api, buildUploadPayload } from '../../services/api';
 
@@ -18,4 +19,8 @@ export const facultyService = { keys, fetchAll, create, update, remove };
 
 export function useFaculty() {
   return useQuery({ queryKey: keys.list(), staleTime: STALE.faculty, queryFn: fetchAll });
+}
+
+export function useFacultyInfinite() {
+  return useInfiniteList({ key: keys.all, path: '/faculty', pageSize: 24, staleTime: STALE.faculty });
 }
