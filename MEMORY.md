@@ -69,4 +69,4 @@ Credentials were pasted into chat early on: rotate the Atlas user password, JWT 
 - Accepted risk: mobile `npm audit` high findings come from `react-native-svg` -> `css-select` -> `domutils`; no safe fix (`--force` breaks). Build/SVG-parse only, no user SVG.
 
 ## Related files
-`AGENTS.md` rules · `DECISIONS.md` choices · `WORKFLOWS.md` commands · `references/` library notes · `docs/ENGINEERING_PLAN.md` plan · `backend/README.md` API details.
+`AGENTS.md` rules · `DECISIONS.md` choices · `WORKFLOWS.md` commands · `references/` library notes · `docs/ENGINEERING_PLAN.md` plan · `docs/ARCHITECTURE.md` · `docs/API.md` (generated: `node backend/scripts/apiDoc.js`) · `docs/TESTING.md` · `docs/DEPLOYMENT.md` · `docs/PERFORMANCE.md` · `backend/README.md` API details.

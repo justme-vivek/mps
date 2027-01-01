@@ -78,9 +78,11 @@ _Status 2026-12-31 (code review, no live database): fixed OTP atomic consume/att
 OTP atomic consumption (verify and test), mass-assignment on every controller (allow-listed fields), file-type checks on all routes that take files, CORS and rate-limit settings per environment, log hygiene (no tokens or OTPs in logs), secrets only in `.env`, backup and restore note for Atlas.
 
 ### Phase 7: measurement
+_Status 2027-01-01: done as far as a sandbox allows. Results in `docs/PERFORMANCE.md`. Still needs a real phone (scroll smoothness, real first content) and Atlas latency._
 Reuse the existing web performance script and record: first content, API p50/p95 from server logs (request-ID middleware logs duration), bundle size per route. Budgets are targets until measured on a real phone: first content under 2 s on a typical connection, list API p95 under 500 ms, scroll without visible jank on a mid-range Android.
 
 ### Phase 8: documentation
+_Status 2027-01-01: done. `docs/API.md` is generated from the routes and a test fails when it is stale; `ARCHITECTURE.md`, `TESTING.md`, `DEPLOYMENT.md`, `PERFORMANCE.md` written from the code as it is._
 `docs/ARCHITECTURE.md`, `API.md`, `TESTING.md`, `DEPLOYMENT.md` generated from the real code, so they stay accurate.
 
 ## 3. Suggested order
