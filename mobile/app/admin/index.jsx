@@ -10,10 +10,11 @@ import StatCard from '../../src/components/ui/StatCard';
 import { ListCardSkeleton, StatGridSkeleton } from '../../src/components/feedback/skeletons';
 import SectionHeader from '../../src/components/ui/SectionHeader';
 import Card from '../../src/components/ui/Card';
-import { useBanners } from '../../src/features/banners/bannerService';
+import { bannerService } from '../../src/features/banners/bannerService';
+import { useTotalCount } from '../../src/hooks/useTotalCount';
 import { useNotices } from '../../src/features/notices/noticeService';
 import { useEvents } from '../../src/features/events/eventService';
-import { useGallery } from '../../src/features/gallery/galleryService';
+import { galleryService } from '../../src/features/gallery/galleryService';
 import { useDownloads } from '../../src/features/downloads/downloadService';
 import { formatDate } from '../../src/utils/format';
 
@@ -27,10 +28,12 @@ const ACTIONS = [
 export default function AdminDashboard() {
   const router = useRouter();
   const { isWide } = useBreakpoint();
-  const { data: banners = [] } = useBanners();
+  const { data: bannerCount = 0 } = useTotalCount({ key: bannerService.keys.all, path: '/banners' });
+  const { data: noticeCount = 0 } = useTotalCount({ key: ['notices'], path: '/notices' });
+  const { data: eventCount = 0 } = useTotalCount({ key: ['events'], path: '/events' });
   const { data: notices = [], isLoading: noticesLoading } = useNotices();
   const { data: events = [], isLoading: eventsLoading } = useEvents();
-  const { data: gallery = [] } = useGallery();
+  const { data: photoCount = 0 } = useTotalCount({ key: galleryService.keys.all, path: '/gallery' });
   const { data: downloads = [] } = useDownloads();
 
   const recent = [...(notices || [])].slice(0, 4);
@@ -49,19 +52,19 @@ export default function AdminDashboard() {
           {[
             {
               icon: <Bell size={16} color="#2A44B8" />,
-              value: notices?.length ?? 0,
+              value: noticeCount,
               label: 'Notices',
               highlight: true,
             },
             {
               icon: <CalendarDays size={16} color="#6B4E00" />,
-              value: events?.length ?? 0,
+              value: eventCount,
               label: 'Events',
               tone: 'accent',
             },
             {
               icon: <Images size={16} color="#0F6B38" />,
-              value: gallery?.length ?? 0,
+              value: photoCount,
               label: 'Photos',
               tone: 'success',
             },
@@ -95,7 +98,7 @@ export default function AdminDashboard() {
 
       <SectionHeader
         title="Latest notices"
-        subtitle={`${banners?.length ?? 0} banners · ${(downloads || []).length} downloads published`}
+        subtitle={`${bannerCount} banners · ${(downloads || []).length} downloads published`}
         actionLabel="Manage"
         onAction={() => router.push('/admin/notices')}
       />

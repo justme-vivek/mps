@@ -11,14 +11,14 @@ import AdminAddFab from '../../src/components/admin/AdminAddFab';
 import FormModal from '../../src/components/admin/FormModal';
 import { Field, SwitchRow } from '../../src/components/admin/Field';
 import ImagePickerField from '../../src/components/admin/ImagePickerField';
-import { useBanners, bannerService } from '../../src/features/banners/bannerService';
+import { useBannersInfinite, bannerService } from '../../src/features/banners/bannerService';
 import { useEntityMutations } from '../../src/hooks/useEntityMutations';
 import { useToast } from '../../src/components/ui/Toast';
 
 const EMPTY = { title: '', subtitle: '', link: '', order: '0', isActive: true, media: { url: null, file: null } };
 
 export default function AdminBanners() {
-  const list = useBanners();
+  const list = useBannersInfinite();
   const banners = list.data || [];
   const { create, update, remove } = useEntityMutations({
     service: bannerService,

@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useInfiniteList } from '../../hooks/useInfiniteList';
 import { STALE } from '../queryPolicy';
 import { api, buildUploadPayload } from '../../services/api';
 
@@ -18,4 +19,8 @@ export const bannerService = { keys, fetchAll, create, update, remove };
 
 export function useBanners() {
   return useQuery({ queryKey: keys.list(), staleTime: STALE.banners, queryFn: fetchAll });
+}
+
+export function useBannersInfinite() {
+  return useInfiniteList({ key: keys.all, path: '/banners', pageSize: 24, staleTime: STALE.banners });
 }
