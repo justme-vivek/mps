@@ -21,6 +21,13 @@ app.set('trust proxy', 1);
 app.use((req, res, next) => {
   req.id = String(req.get('x-request-id') || '').slice(0, 64) || crypto.randomUUID();
   res.set('X-Request-Id', req.id);
+  // One access-log line per request (path only, never the query string): id, method, path, status, ms
+  const start = process.hrtime.bigint();
+  res.on('finish', () => {
+    if (req.path === '/health' || req.path === '/ready') return;
+    const ms = Number(process.hrtime.bigint() - start) / 1e6;
+    console.log(`[${req.id}] ${req.method} ${req.path} ${res.statusCode} ${ms.toFixed(0)}ms`);
+  });
   next();
 });
 

@@ -36,6 +36,13 @@ jobs:
           MONGO_TEST_URI: mongodb://localhost:27017/mps_test
         run: npm test
 
+      - name: API latency snapshot (non-blocking)
+        working-directory: backend
+        continue-on-error: true
+        env:
+          MONGO_TEST_URI: mongodb://localhost:27017/mps_bench
+        run: node scripts/bench.js
+
       - name: Backend dependency audit (non-blocking)
         working-directory: backend
         run: npm audit --audit-level=high || true

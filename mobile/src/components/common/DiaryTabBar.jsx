@@ -109,7 +109,6 @@ function TopBar({ activeKey, press }) {
         <Pressable
           onPress={() => press('index')}
           accessibilityRole="link"
-          accessibilityLabel="Modern Public School"
           accessibilityHint="Go to home"
           className="flex-row items-center"
           style={{ gap: 12 }}
