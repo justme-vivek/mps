@@ -21,6 +21,12 @@ app.set('trust proxy', 1);
 app.use((req, res, next) => {
   req.id = String(req.get('x-request-id') || '').slice(0, 64) || crypto.randomUUID();
   res.set('X-Request-Id', req.id);
+  // Every error body (validation 400s included) carries the request id so a report can be matched to the log line
+  const json = res.json.bind(res);
+  res.json = (body) =>
+    res.statusCode >= 400 && body && typeof body === 'object' && !Array.isArray(body) && !body.requestId
+      ? json({ ...body, requestId: req.id })
+      : json(body);
   // One access-log line per request (path only, never the query string): id, method, path, status, ms
   const start = process.hrtime.bigint();
   res.on('finish', () => {
