@@ -12,11 +12,12 @@ async function snapshot(pg,id,label){try{const base=path.join(LOGS,`${SUITE}-fai
  await pg.screenshot({path:base+'.png'}).catch(()=>{});fs.writeFileSync(base+'.html',await pg.content().catch(()=>''));
  fs.writeFileSync(base+'.txt',`${label}\nurl: ${pg.url()}\n\n`+['pageErrors','consoleErrors','failedRequests','httpErrors'].map(k=>`${k}:\n  `+(pg.diag[k].slice(-15).join('\n  ')||'(none)')).join('\n\n'));}catch{}}
 const T=(name,ok,detail='')=>{results.push({section,name,ok:!!ok,detail});console.log(`${ok?'PASS':'FAIL'}  [${section}] ${name}${detail?'  — '+detail:''}`);
- if(!ok){failN++;const pg=pages.find(p=>!p.isClosed());if(pg)pending.push(snapshot(pg,failN,`[${section}] ${name} — ${detail}`));}};
+ if(!ok){failN++;const pg=pages.filter(p=>!p.isClosed()).sort((x,y)=>y.lastActive-x.lastActive)[0];if(pg)pending.push(snapshot(pg,failN,`[${section}] ${name} — ${detail}`));}};
 const S=(s)=>{section=s;};
 const ctl=(q)=>fetch(API+'/__ctl?'+q);
 async function newPage(b,w=1280,h=800){const ctx=await b.newContext({viewport:{width:w,height:h}});const pg=await ctx.newPage();pg.errors=[];pages.push(pg);
  pg.diag={pageErrors:[],consoleErrors:[],failedRequests:[],httpErrors:[]};
+ pg.lastActive=Date.now();for(const ev of ['response','framenavigated','console','request'])pg.on(ev,()=>{pg.lastActive=Date.now();});
  pg.on('pageerror',e=>{pg.errors.push('PAGEERROR '+e.message.slice(0,140));pg.diag.pageErrors.push(e.message.slice(0,300));dbg('PAGEERROR '+e.stack);});
  pg.on('console',m=>{dbg(`console.${m.type()} ${m.text().slice(0,300)}`);if(m.type()!=='error')return;pg.diag.consoleErrors.push(m.text().slice(0,300));
   if(!/Failed to load resource|ERR_|503|401|403|404/.test(m.text()))pg.errors.push('CONSOLE '+m.text().slice(0,140));});

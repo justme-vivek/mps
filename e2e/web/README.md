@@ -20,4 +20,4 @@ Every suite loads `lib.js`, which now collects per page: uncaught page errors, c
 - **Evidence on failure:** each failed check saves `logs/<suite>-failN.png` (screenshot), `.html` (page HTML) and `.txt` (url plus the recent page errors, console errors, failed requests and HTTP errors).
 - **`DEBUG=1`:** also writes every request, response and console line with a timestamp to `logs/<suite>.log`. Example: `DEBUG=1 npm run forms`.
 - **`STRICT=1`:** also fails the run on any uncaught page error or failed request, even if no check looked for it. HTTP 4xx/5xx are only counted, because the forms and resilience suites cause them on purpose.
-- `logs/` is git-ignored. Limit: the snapshot is taken from the first open page, so in a multi-page suite it may show the wrong page.
+- `logs/` is git-ignored. The snapshot is taken from the open page with the most recent activity.
